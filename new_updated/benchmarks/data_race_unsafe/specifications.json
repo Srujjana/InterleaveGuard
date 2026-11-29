@@ -1,0 +1,66 @@
+{
+  "specifications": [
+    {
+      "function": "Increment",
+      "preconditions": [],
+      "postconditions": [
+        "The Counter.Value field is incremented by 1."
+      ],
+      "shared_state_invariants": [],
+      "synchronization_requirements": [
+        "None implemented inside the function. Caller or external synchronization is required to prevent data races when accessed concurrently."
+      ],
+      "atomicity_expectations": [
+        "Expected to be atomic with respect to Counter.Value, but the operation (c.Value++) is non-atomic at the machine/Go memory model level, resulting in a read-modify-write data race."
+      ],
+      "evidence": [
+        "Source code shows 'c.Value++' inside the Increment method without any mutex or atomic operations.",
+        "Static analysis model reports event ID 1 (READ_WRITE on Counter.Value) with a SHARED_RESOURCE_CONFLICT dependency on itself."
+      ],
+      "uncertainties": [
+        "Assumes callers intend for this to be thread-safe due to concurrent usage in tests, but the implementation lacks any synchronization."
+      ]
+    },
+    {
+      "function": "Read",
+      "preconditions": [],
+      "postconditions": [
+        "Returns the current integer value of Counter.Value."
+      ],
+      "shared_state_invariants": [],
+      "synchronization_requirements": [
+        "None implemented inside the function."
+      ],
+      "atomicity_expectations": [
+        "Reads the Counter.Value field."
+      ],
+      "evidence": [
+        "Source code shows 'return c.Value' inside the Read method without any synchronization primitives.",
+        "Static analysis model reports event ID 2 (READ on Counter.Value)."
+      ],
+      "uncertainties": [
+        "May read partially updated or stale values if executed concurrently with Increment without external synchronization."
+      ]
+    },
+    {
+      "function": "TestConcurrentIncrement",
+      "preconditions": [],
+      "postconditions": [
+        "Spawns multiple worker goroutines, synchronizes their start via a channel, waits for their completion via a WaitGroup, and performs a final read."
+      ],
+      "shared_state_invariants": [],
+      "synchronization_requirements": [
+        "Uses sync.WaitGroup to wait for all worker goroutines to complete.",
+        "Uses a close(start) channel broadcast to release all worker goroutines simultaneously."
+      ],
+      "atomicity_expectations": [],
+      "evidence": [
+        "Source code in case_test.go implements sync.WaitGroup and channel 'start' coordination.",
+        "Static analysis model lists WAITGROUP_Add, CHANNEL_CLOSE, WAITGROUP_Wait events and goroutine launches."
+      ],
+      "uncertainties": [
+        "The final value of the counter is explicitly not asserted because the test is designed to trigger a data race."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,524 @@
+{
+  "file": "./benchmarks/data_race_unsafe",
+  "functions": [
+    {
+      "name": "Increment",
+      "events": [
+        {
+          "id": 1,
+          "function": "Increment",
+          "kind": "READ_WRITE",
+          "resource": "Counter.Value",
+          "line": 11
+        }
+      ],
+      "critical_sections": null
+    },
+    {
+      "name": "Read",
+      "events": [
+        {
+          "id": 2,
+          "function": "Read",
+          "kind": "READ",
+          "resource": "Counter.Value",
+          "line": 15
+        }
+      ],
+      "critical_sections": null
+    },
+    {
+      "name": "TestConcurrentIncrement",
+      "events": [
+        {
+          "id": 3,
+          "function": "TestConcurrentIncrement",
+          "kind": "WAITGROUP_Add",
+          "resource": "wg",
+          "line": 24
+        },
+        {
+          "id": 4,
+          "function": "TestConcurrentIncrement",
+          "kind": "CHANNEL_CLOSE",
+          "resource": "start",
+          "line": 37
+        },
+        {
+          "id": 5,
+          "function": "TestConcurrentIncrement",
+          "kind": "WAITGROUP_Wait",
+          "resource": "wg",
+          "line": 39
+        }
+      ],
+      "critical_sections": null
+    },
+    {
+      "name": "TestInterleaveGuard_IncrementRace",
+      "events": [
+        {
+          "id": 6,
+          "function": "TestInterleaveGuard_IncrementRace",
+          "kind": "WAITGROUP_Add",
+          "resource": "wg",
+          "line": 16
+        },
+        {
+          "id": 7,
+          "function": "TestInterleaveGuard_IncrementRace",
+          "kind": "CHANNEL_RECEIVE",
+          "resource": "read1",
+          "line": 36
+        },
+        {
+          "id": 8,
+          "function": "TestInterleaveGuard_IncrementRace",
+          "kind": "CHANNEL_RECEIVE",
+          "resource": "read2",
+          "line": 37
+        },
+        {
+          "id": 9,
+          "function": "TestInterleaveGuard_IncrementRace",
+          "kind": "CHANNEL_CLOSE",
+          "resource": "release",
+          "line": 38
+        },
+        {
+          "id": 10,
+          "function": "TestInterleaveGuard_IncrementRace",
+          "kind": "WAITGROUP_Wait",
+          "resource": "wg",
+          "line": 40
+        },
+        {
+          "id": 11,
+          "function": "TestInterleaveGuard_IncrementRace",
+          "kind": "READ",
+          "resource": "Counter.Value",
+          "line": 41
+        },
+        {
+          "id": 12,
+          "function": "TestInterleaveGuard_IncrementRace",
+          "kind": "READ",
+          "resource": "Counter.Value",
+          "line": 42,
+          "branch_path": {
+            "1974": 0
+          }
+        }
+      ],
+      "critical_sections": null
+    },
+    {
+      "name": "TestConcurrentIncrement$goroutine1",
+      "events": [
+        {
+          "id": 13,
+          "function": "TestConcurrentIncrement$goroutine1",
+          "kind": "CHANNEL_RECEIVE",
+          "resource": "start",
+          "line": 28
+        },
+        {
+          "id": 14,
+          "function": "TestConcurrentIncrement$goroutine1",
+          "kind": "WAITGROUP_Done",
+          "resource": "wg",
+          "line": 33
+        }
+      ],
+      "critical_sections": null
+    },
+    {
+      "name": "TestInterleaveGuard_IncrementRace$goroutine2",
+      "events": [
+        {
+          "id": 15,
+          "function": "TestInterleaveGuard_IncrementRace$goroutine2",
+          "kind": "READ",
+          "resource": "Counter.Value",
+          "line": 22
+        },
+        {
+          "id": 16,
+          "function": "TestInterleaveGuard_IncrementRace$goroutine2",
+          "kind": "CHANNEL_CLOSE",
+          "resource": "read1",
+          "line": 23
+        },
+        {
+          "id": 17,
+          "function": "TestInterleaveGuard_IncrementRace$goroutine2",
+          "kind": "CHANNEL_RECEIVE",
+          "resource": "release",
+          "line": 24
+        },
+        {
+          "id": 18,
+          "function": "TestInterleaveGuard_IncrementRace$goroutine2",
+          "kind": "WRITE",
+          "resource": "Counter.Value",
+          "line": 25
+        },
+        {
+          "id": 19,
+          "function": "TestInterleaveGuard_IncrementRace$goroutine2",
+          "kind": "WAITGROUP_Done",
+          "resource": "wg",
+          "line": 26
+        }
+      ],
+      "critical_sections": null
+    },
+    {
+      "name": "TestInterleaveGuard_IncrementRace$goroutine3",
+      "events": [
+        {
+          "id": 20,
+          "function": "TestInterleaveGuard_IncrementRace$goroutine3",
+          "kind": "READ",
+          "resource": "Counter.Value",
+          "line": 30
+        },
+        {
+          "id": 21,
+          "function": "TestInterleaveGuard_IncrementRace$goroutine3",
+          "kind": "CHANNEL_CLOSE",
+          "resource": "read2",
+          "line": 31
+        },
+        {
+          "id": 22,
+          "function": "TestInterleaveGuard_IncrementRace$goroutine3",
+          "kind": "CHANNEL_RECEIVE",
+          "resource": "release",
+          "line": 32
+        },
+        {
+          "id": 23,
+          "function": "TestInterleaveGuard_IncrementRace$goroutine3",
+          "kind": "WRITE",
+          "resource": "Counter.Value",
+          "line": 33
+        },
+        {
+          "id": 24,
+          "function": "TestInterleaveGuard_IncrementRace$goroutine3",
+          "kind": "WAITGROUP_Done",
+          "resource": "wg",
+          "line": 34
+        }
+      ],
+      "critical_sections": null
+    }
+  ],
+  "dependencies": [
+    {
+      "from_event_id": 3,
+      "to_event_id": 4,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_event_id": 4,
+      "to_event_id": 5,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_event_id": 6,
+      "to_event_id": 7,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_event_id": 7,
+      "to_event_id": 8,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_event_id": 8,
+      "to_event_id": 9,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_event_id": 9,
+      "to_event_id": 10,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_event_id": 10,
+      "to_event_id": 11,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_event_id": 11,
+      "to_event_id": 12,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_event_id": 13,
+      "to_event_id": 14,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_event_id": 15,
+      "to_event_id": 16,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_event_id": 16,
+      "to_event_id": 17,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_event_id": 17,
+      "to_event_id": 18,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_event_id": 18,
+      "to_event_id": 19,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_event_id": 20,
+      "to_event_id": 21,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_event_id": 21,
+      "to_event_id": 22,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_event_id": 22,
+      "to_event_id": 23,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_event_id": 23,
+      "to_event_id": 24,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_event_id": 4,
+      "to_event_id": 13,
+      "kind": "CHANNEL_SYNCHRONIZATION",
+      "resource": "start"
+    },
+    {
+      "from_event_id": 16,
+      "to_event_id": 7,
+      "kind": "CHANNEL_SYNCHRONIZATION",
+      "resource": "read1"
+    },
+    {
+      "from_event_id": 9,
+      "to_event_id": 17,
+      "kind": "CHANNEL_SYNCHRONIZATION",
+      "resource": "release"
+    },
+    {
+      "from_event_id": 21,
+      "to_event_id": 8,
+      "kind": "CHANNEL_SYNCHRONIZATION",
+      "resource": "read2"
+    },
+    {
+      "from_event_id": 9,
+      "to_event_id": 22,
+      "kind": "CHANNEL_SYNCHRONIZATION",
+      "resource": "release"
+    },
+    {
+      "from_execution_id": "goroutine1",
+      "from_event_id": 1,
+      "to_execution_id": "goroutine2",
+      "to_event_id": 15,
+      "kind": "SHARED_RESOURCE_CONFLICT",
+      "resource": "Counter.Value"
+    },
+    {
+      "from_execution_id": "goroutine1",
+      "from_event_id": 1,
+      "to_execution_id": "goroutine2",
+      "to_event_id": 18,
+      "kind": "SHARED_RESOURCE_CONFLICT",
+      "resource": "Counter.Value"
+    },
+    {
+      "from_execution_id": "goroutine1",
+      "from_event_id": 1,
+      "to_execution_id": "goroutine3",
+      "to_event_id": 20,
+      "kind": "SHARED_RESOURCE_CONFLICT",
+      "resource": "Counter.Value"
+    },
+    {
+      "from_execution_id": "goroutine1",
+      "from_event_id": 1,
+      "to_execution_id": "goroutine3",
+      "to_event_id": 23,
+      "kind": "SHARED_RESOURCE_CONFLICT",
+      "resource": "Counter.Value"
+    },
+    {
+      "from_execution_id": "goroutine2",
+      "from_event_id": 15,
+      "to_execution_id": "goroutine3",
+      "to_event_id": 23,
+      "kind": "SHARED_RESOURCE_CONFLICT",
+      "resource": "Counter.Value"
+    },
+    {
+      "from_execution_id": "goroutine2",
+      "from_event_id": 18,
+      "to_execution_id": "goroutine3",
+      "to_event_id": 20,
+      "kind": "SHARED_RESOURCE_CONFLICT",
+      "resource": "Counter.Value"
+    },
+    {
+      "from_execution_id": "goroutine2",
+      "from_event_id": 18,
+      "to_execution_id": "goroutine3",
+      "to_event_id": 23,
+      "kind": "SHARED_RESOURCE_CONFLICT",
+      "resource": "Counter.Value"
+    }
+  ],
+  "goroutine_launches": [
+    {
+      "caller": "TestConcurrentIncrement",
+      "target": "TestConcurrentIncrement$goroutine1",
+      "in_loop": true
+    },
+    {
+      "caller": "TestInterleaveGuard_IncrementRace",
+      "target": "TestInterleaveGuard_IncrementRace$goroutine2",
+      "in_loop": false
+    },
+    {
+      "caller": "TestInterleaveGuard_IncrementRace",
+      "target": "TestInterleaveGuard_IncrementRace$goroutine3",
+      "in_loop": false
+    }
+  ],
+  "call_graph": [
+    {
+      "caller": "TestConcurrentIncrement",
+      "callee": "Read"
+    },
+    {
+      "caller": "TestConcurrentIncrement$goroutine1",
+      "callee": "Increment"
+    }
+  ],
+  "goroutine_executions": [
+    {
+      "id": "main",
+      "kind": "MAIN",
+      "caller": "",
+      "entry": "main",
+      "reachable_functions": [
+        "main"
+      ]
+    },
+    {
+      "id": "goroutine1",
+      "kind": "GOROUTINE",
+      "caller": "TestConcurrentIncrement",
+      "entry": "TestConcurrentIncrement$goroutine1",
+      "reachable_functions": [
+        "TestConcurrentIncrement$goroutine1",
+        "Increment"
+      ]
+    },
+    {
+      "id": "goroutine2",
+      "kind": "GOROUTINE",
+      "caller": "TestInterleaveGuard_IncrementRace",
+      "entry": "TestInterleaveGuard_IncrementRace$goroutine2",
+      "reachable_functions": [
+        "TestInterleaveGuard_IncrementRace$goroutine2"
+      ]
+    },
+    {
+      "id": "goroutine3",
+      "kind": "GOROUTINE",
+      "caller": "TestInterleaveGuard_IncrementRace",
+      "entry": "TestInterleaveGuard_IncrementRace$goroutine3",
+      "reachable_functions": [
+        "TestInterleaveGuard_IncrementRace$goroutine3"
+      ]
+    }
+  ],
+  "execution_events": [
+    {
+      "execution_id": "goroutine1",
+      "function": "TestConcurrentIncrement$goroutine1",
+      "event_id": 13
+    },
+    {
+      "execution_id": "goroutine1",
+      "function": "TestConcurrentIncrement$goroutine1",
+      "event_id": 14
+    },
+    {
+      "execution_id": "goroutine1",
+      "function": "Increment",
+      "event_id": 1
+    },
+    {
+      "execution_id": "goroutine2",
+      "function": "TestInterleaveGuard_IncrementRace$goroutine2",
+      "event_id": 15
+    },
+    {
+      "execution_id": "goroutine2",
+      "function": "TestInterleaveGuard_IncrementRace$goroutine2",
+      "event_id": 16
+    },
+    {
+      "execution_id": "goroutine2",
+      "function": "TestInterleaveGuard_IncrementRace$goroutine2",
+      "event_id": 17
+    },
+    {
+      "execution_id": "goroutine2",
+      "function": "TestInterleaveGuard_IncrementRace$goroutine2",
+      "event_id": 18
+    },
+    {
+      "execution_id": "goroutine2",
+      "function": "TestInterleaveGuard_IncrementRace$goroutine2",
+      "event_id": 19
+    },
+    {
+      "execution_id": "goroutine3",
+      "function": "TestInterleaveGuard_IncrementRace$goroutine3",
+      "event_id": 20
+    },
+    {
+      "execution_id": "goroutine3",
+      "function": "TestInterleaveGuard_IncrementRace$goroutine3",
+      "event_id": 21
+    },
+    {
+      "execution_id": "goroutine3",
+      "function": "TestInterleaveGuard_IncrementRace$goroutine3",
+      "event_id": 22
+    },
+    {
+      "execution_id": "goroutine3",
+      "function": "TestInterleaveGuard_IncrementRace$goroutine3",
+      "event_id": 23
+    },
+    {
+      "execution_id": "goroutine3",
+      "function": "TestInterleaveGuard_IncrementRace$goroutine3",
+      "event_id": 24
+    }
+  ]
+}

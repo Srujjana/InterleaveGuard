@@ -1,0 +1,1354 @@
+{
+  "file": "./benchmarks/integrated_app",
+  "functions": [
+    {
+      "name": "runWorker",
+      "events": [
+        {
+          "id": 1,
+          "function": "runWorker",
+          "kind": "READ_WRITE",
+          "resource": "Application.counter",
+          "line": 42
+        },
+        {
+          "id": 2,
+          "function": "runWorker",
+          "kind": "CHANNEL_CLOSE",
+          "resource": "app.aRaceDone",
+          "line": 48,
+          "branch_path": {
+            "912": 0
+          }
+        },
+        {
+          "id": 3,
+          "function": "runWorker",
+          "kind": "READ",
+          "resource": "Application.aRaceDone",
+          "line": 48,
+          "branch_path": {
+            "912": 0
+          }
+        },
+        {
+          "id": 4,
+          "function": "runWorker",
+          "kind": "CHANNEL_RECEIVE",
+          "resource": "app.bRaceDone",
+          "line": 49,
+          "branch_path": {
+            "912": 0
+          }
+        },
+        {
+          "id": 5,
+          "function": "runWorker",
+          "kind": "READ",
+          "resource": "Application.bRaceDone",
+          "line": 49,
+          "branch_path": {
+            "912": 0
+          }
+        },
+        {
+          "id": 6,
+          "function": "runWorker",
+          "kind": "CHANNEL_CLOSE",
+          "resource": "app.bRaceDone",
+          "line": 51,
+          "branch_path": {
+            "912": 1
+          }
+        },
+        {
+          "id": 7,
+          "function": "runWorker",
+          "kind": "READ",
+          "resource": "Application.bRaceDone",
+          "line": 51,
+          "branch_path": {
+            "912": 1
+          }
+        },
+        {
+          "id": 8,
+          "function": "runWorker",
+          "kind": "CHANNEL_RECEIVE",
+          "resource": "app.aRaceDone",
+          "line": 52,
+          "branch_path": {
+            "912": 1
+          }
+        },
+        {
+          "id": 9,
+          "function": "runWorker",
+          "kind": "READ",
+          "resource": "Application.aRaceDone",
+          "line": 52,
+          "branch_path": {
+            "912": 1
+          }
+        },
+        {
+          "id": 10,
+          "function": "runWorker",
+          "kind": "MUTEX_Lock",
+          "resource": "app.claimMu",
+          "line": 57
+        },
+        {
+          "id": 11,
+          "function": "runWorker",
+          "kind": "READ",
+          "resource": "Application.jobClaimed",
+          "protected_by": "app.claimMu",
+          "line": 58
+        },
+        {
+          "id": 12,
+          "function": "runWorker",
+          "kind": "MUTEX_Unlock",
+          "resource": "app.claimMu",
+          "line": 59
+        },
+        {
+          "id": 13,
+          "function": "runWorker",
+          "kind": "CHANNEL_CLOSE",
+          "resource": "app.aChecked",
+          "line": 62,
+          "branch_path": {
+            "1208": 0
+          }
+        },
+        {
+          "id": 14,
+          "function": "runWorker",
+          "kind": "READ",
+          "resource": "Application.aChecked",
+          "line": 62,
+          "branch_path": {
+            "1208": 0
+          }
+        },
+        {
+          "id": 15,
+          "function": "runWorker",
+          "kind": "CHANNEL_RECEIVE",
+          "resource": "app.bChecked",
+          "line": 63,
+          "branch_path": {
+            "1208": 0
+          }
+        },
+        {
+          "id": 16,
+          "function": "runWorker",
+          "kind": "READ",
+          "resource": "Application.bChecked",
+          "line": 63,
+          "branch_path": {
+            "1208": 0
+          }
+        },
+        {
+          "id": 17,
+          "function": "runWorker",
+          "kind": "CHANNEL_CLOSE",
+          "resource": "app.bChecked",
+          "line": 65,
+          "branch_path": {
+            "1208": 1
+          }
+        },
+        {
+          "id": 18,
+          "function": "runWorker",
+          "kind": "READ",
+          "resource": "Application.bChecked",
+          "line": 65,
+          "branch_path": {
+            "1208": 1
+          }
+        },
+        {
+          "id": 19,
+          "function": "runWorker",
+          "kind": "CHANNEL_RECEIVE",
+          "resource": "app.aChecked",
+          "line": 66,
+          "branch_path": {
+            "1208": 1
+          }
+        },
+        {
+          "id": 20,
+          "function": "runWorker",
+          "kind": "READ",
+          "resource": "Application.aChecked",
+          "line": 66,
+          "branch_path": {
+            "1208": 1
+          }
+        },
+        {
+          "id": 21,
+          "function": "runWorker",
+          "kind": "MUTEX_Lock",
+          "resource": "app.claimMu",
+          "line": 72,
+          "branch_path": {
+            "1432": 0
+          }
+        },
+        {
+          "id": 22,
+          "function": "runWorker",
+          "kind": "WRITE",
+          "resource": "Application.jobClaimed",
+          "protected_by": "app.claimMu",
+          "line": 73,
+          "branch_path": {
+            "1432": 0
+          }
+        },
+        {
+          "id": 23,
+          "function": "runWorker",
+          "kind": "READ_WRITE",
+          "resource": "Application.claimCount",
+          "protected_by": "app.claimMu",
+          "line": 74,
+          "branch_path": {
+            "1432": 0
+          }
+        },
+        {
+          "id": 24,
+          "function": "runWorker",
+          "kind": "MUTEX_Unlock",
+          "resource": "app.claimMu",
+          "line": 75,
+          "branch_path": {
+            "1432": 0
+          }
+        },
+        {
+          "id": 25,
+          "function": "runWorker",
+          "kind": "CHANNEL_CLOSE",
+          "resource": "app.aClaimDone",
+          "line": 81,
+          "branch_path": {
+            "1594": 0
+          }
+        },
+        {
+          "id": 26,
+          "function": "runWorker",
+          "kind": "READ",
+          "resource": "Application.aClaimDone",
+          "line": 81,
+          "branch_path": {
+            "1594": 0
+          }
+        },
+        {
+          "id": 27,
+          "function": "runWorker",
+          "kind": "CHANNEL_RECEIVE",
+          "resource": "app.bClaimDone",
+          "line": 82,
+          "branch_path": {
+            "1594": 0
+          }
+        },
+        {
+          "id": 28,
+          "function": "runWorker",
+          "kind": "READ",
+          "resource": "Application.bClaimDone",
+          "line": 82,
+          "branch_path": {
+            "1594": 0
+          }
+        },
+        {
+          "id": 29,
+          "function": "runWorker",
+          "kind": "CHANNEL_CLOSE",
+          "resource": "app.bClaimDone",
+          "line": 84,
+          "branch_path": {
+            "1594": 1
+          }
+        },
+        {
+          "id": 30,
+          "function": "runWorker",
+          "kind": "READ",
+          "resource": "Application.bClaimDone",
+          "line": 84,
+          "branch_path": {
+            "1594": 1
+          }
+        },
+        {
+          "id": 31,
+          "function": "runWorker",
+          "kind": "CHANNEL_RECEIVE",
+          "resource": "app.aClaimDone",
+          "line": 85,
+          "branch_path": {
+            "1594": 1
+          }
+        },
+        {
+          "id": 32,
+          "function": "runWorker",
+          "kind": "READ",
+          "resource": "Application.aClaimDone",
+          "line": 85,
+          "branch_path": {
+            "1594": 1
+          }
+        },
+        {
+          "id": 33,
+          "function": "runWorker",
+          "kind": "MUTEX_Lock",
+          "resource": "app.lockA",
+          "line": 91,
+          "branch_path": {
+            "1809": 0
+          }
+        },
+        {
+          "id": 34,
+          "function": "runWorker",
+          "kind": "CHANNEL_CLOSE",
+          "resource": "app.aLockHeld",
+          "line": 92,
+          "branch_path": {
+            "1809": 0
+          }
+        },
+        {
+          "id": 35,
+          "function": "runWorker",
+          "kind": "READ",
+          "resource": "Application.aLockHeld",
+          "line": 92,
+          "branch_path": {
+            "1809": 0
+          }
+        },
+        {
+          "id": 36,
+          "function": "runWorker",
+          "kind": "CHANNEL_RECEIVE",
+          "resource": "app.bLockHeld",
+          "line": 93,
+          "branch_path": {
+            "1809": 0
+          }
+        },
+        {
+          "id": 37,
+          "function": "runWorker",
+          "kind": "READ",
+          "resource": "Application.bLockHeld",
+          "line": 93,
+          "branch_path": {
+            "1809": 0
+          }
+        },
+        {
+          "id": 38,
+          "function": "runWorker",
+          "kind": "MUTEX_Lock",
+          "resource": "app.lockB",
+          "line": 96,
+          "branch_path": {
+            "1809": 0
+          }
+        },
+        {
+          "id": 39,
+          "function": "runWorker",
+          "kind": "MUTEX_Lock",
+          "resource": "app.lockB",
+          "line": 98,
+          "branch_path": {
+            "1809": 1
+          }
+        },
+        {
+          "id": 40,
+          "function": "runWorker",
+          "kind": "CHANNEL_CLOSE",
+          "resource": "app.bLockHeld",
+          "line": 99,
+          "branch_path": {
+            "1809": 1
+          }
+        },
+        {
+          "id": 41,
+          "function": "runWorker",
+          "kind": "READ",
+          "resource": "Application.bLockHeld",
+          "line": 99,
+          "branch_path": {
+            "1809": 1
+          }
+        },
+        {
+          "id": 42,
+          "function": "runWorker",
+          "kind": "CHANNEL_RECEIVE",
+          "resource": "app.aLockHeld",
+          "line": 100,
+          "branch_path": {
+            "1809": 1
+          }
+        },
+        {
+          "id": 43,
+          "function": "runWorker",
+          "kind": "READ",
+          "resource": "Application.aLockHeld",
+          "line": 100,
+          "branch_path": {
+            "1809": 1
+          }
+        },
+        {
+          "id": 44,
+          "function": "runWorker",
+          "kind": "MUTEX_Lock",
+          "resource": "app.lockA",
+          "line": 103,
+          "branch_path": {
+            "1809": 1
+          }
+        }
+      ],
+      "critical_sections": [
+        {
+          "lock": "app.claimMu",
+          "start_line": 57,
+          "end_line": 59,
+          "resources": [
+            "Application.jobClaimed"
+          ]
+        },
+        {
+          "lock": "app.claimMu",
+          "start_line": 72,
+          "end_line": 75,
+          "resources": [
+            "Application.jobClaimed",
+            "Application.claimCount"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "main",
+      "events": [],
+      "critical_sections": null
+    }
+  ],
+  "dependencies": [
+    {
+      "from_event_id": 1,
+      "to_event_id": 2,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_event_id": 1,
+      "to_event_id": 6,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_event_id": 2,
+      "to_event_id": 3,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_event_id": 3,
+      "to_event_id": 4,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_event_id": 4,
+      "to_event_id": 5,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_event_id": 5,
+      "to_event_id": 10,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_event_id": 10,
+      "to_event_id": 11,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_event_id": 11,
+      "to_event_id": 12,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_event_id": 12,
+      "to_event_id": 13,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_event_id": 12,
+      "to_event_id": 17,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_event_id": 6,
+      "to_event_id": 7,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_event_id": 7,
+      "to_event_id": 8,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_event_id": 8,
+      "to_event_id": 9,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_event_id": 9,
+      "to_event_id": 10,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_event_id": 13,
+      "to_event_id": 14,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_event_id": 14,
+      "to_event_id": 15,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_event_id": 15,
+      "to_event_id": 16,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_event_id": 16,
+      "to_event_id": 21,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_event_id": 16,
+      "to_event_id": 25,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_event_id": 16,
+      "to_event_id": 29,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_event_id": 17,
+      "to_event_id": 18,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_event_id": 18,
+      "to_event_id": 19,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_event_id": 19,
+      "to_event_id": 20,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_event_id": 20,
+      "to_event_id": 21,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_event_id": 20,
+      "to_event_id": 25,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_event_id": 20,
+      "to_event_id": 29,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_event_id": 21,
+      "to_event_id": 22,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_event_id": 22,
+      "to_event_id": 23,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_event_id": 23,
+      "to_event_id": 24,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_event_id": 24,
+      "to_event_id": 25,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_event_id": 24,
+      "to_event_id": 29,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_event_id": 25,
+      "to_event_id": 26,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_event_id": 26,
+      "to_event_id": 27,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_event_id": 27,
+      "to_event_id": 28,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_event_id": 28,
+      "to_event_id": 33,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_event_id": 28,
+      "to_event_id": 39,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_event_id": 29,
+      "to_event_id": 30,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_event_id": 30,
+      "to_event_id": 31,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_event_id": 31,
+      "to_event_id": 32,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_event_id": 32,
+      "to_event_id": 33,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_event_id": 32,
+      "to_event_id": 39,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_event_id": 33,
+      "to_event_id": 34,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_event_id": 34,
+      "to_event_id": 35,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_event_id": 35,
+      "to_event_id": 36,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_event_id": 36,
+      "to_event_id": 37,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_event_id": 37,
+      "to_event_id": 38,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_event_id": 39,
+      "to_event_id": 40,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_event_id": 40,
+      "to_event_id": 41,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_event_id": 41,
+      "to_event_id": 42,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_event_id": 42,
+      "to_event_id": 43,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_event_id": 43,
+      "to_event_id": 44,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_execution_id": "main",
+      "from_event_id": 11,
+      "to_execution_id": "goroutine1",
+      "to_event_id": 22,
+      "kind": "ATOMICITY_VIOLATION",
+      "resource": "Application.jobClaimed"
+    },
+    {
+      "from_execution_id": "goroutine1",
+      "from_event_id": 11,
+      "to_execution_id": "main",
+      "to_event_id": 22,
+      "kind": "ATOMICITY_VIOLATION",
+      "resource": "Application.jobClaimed"
+    },
+    {
+      "from_execution_id": "main",
+      "from_event_id": 2,
+      "to_execution_id": "goroutine1",
+      "to_event_id": 8,
+      "kind": "CHANNEL_SYNCHRONIZATION",
+      "resource": "app.aRaceDone"
+    },
+    {
+      "from_execution_id": "goroutine1",
+      "from_event_id": 6,
+      "to_execution_id": "main",
+      "to_event_id": 4,
+      "kind": "CHANNEL_SYNCHRONIZATION",
+      "resource": "app.bRaceDone"
+    },
+    {
+      "from_execution_id": "main",
+      "from_event_id": 6,
+      "to_execution_id": "goroutine1",
+      "to_event_id": 4,
+      "kind": "CHANNEL_SYNCHRONIZATION",
+      "resource": "app.bRaceDone"
+    },
+    {
+      "from_execution_id": "goroutine1",
+      "from_event_id": 2,
+      "to_execution_id": "main",
+      "to_event_id": 8,
+      "kind": "CHANNEL_SYNCHRONIZATION",
+      "resource": "app.aRaceDone"
+    },
+    {
+      "from_execution_id": "main",
+      "from_event_id": 13,
+      "to_execution_id": "goroutine1",
+      "to_event_id": 19,
+      "kind": "CHANNEL_SYNCHRONIZATION",
+      "resource": "app.aChecked"
+    },
+    {
+      "from_execution_id": "goroutine1",
+      "from_event_id": 17,
+      "to_execution_id": "main",
+      "to_event_id": 15,
+      "kind": "CHANNEL_SYNCHRONIZATION",
+      "resource": "app.bChecked"
+    },
+    {
+      "from_execution_id": "main",
+      "from_event_id": 17,
+      "to_execution_id": "goroutine1",
+      "to_event_id": 15,
+      "kind": "CHANNEL_SYNCHRONIZATION",
+      "resource": "app.bChecked"
+    },
+    {
+      "from_execution_id": "goroutine1",
+      "from_event_id": 13,
+      "to_execution_id": "main",
+      "to_event_id": 19,
+      "kind": "CHANNEL_SYNCHRONIZATION",
+      "resource": "app.aChecked"
+    },
+    {
+      "from_execution_id": "main",
+      "from_event_id": 25,
+      "to_execution_id": "goroutine1",
+      "to_event_id": 31,
+      "kind": "CHANNEL_SYNCHRONIZATION",
+      "resource": "app.aClaimDone"
+    },
+    {
+      "from_execution_id": "goroutine1",
+      "from_event_id": 29,
+      "to_execution_id": "main",
+      "to_event_id": 27,
+      "kind": "CHANNEL_SYNCHRONIZATION",
+      "resource": "app.bClaimDone"
+    },
+    {
+      "from_execution_id": "main",
+      "from_event_id": 29,
+      "to_execution_id": "goroutine1",
+      "to_event_id": 27,
+      "kind": "CHANNEL_SYNCHRONIZATION",
+      "resource": "app.bClaimDone"
+    },
+    {
+      "from_execution_id": "goroutine1",
+      "from_event_id": 25,
+      "to_execution_id": "main",
+      "to_event_id": 31,
+      "kind": "CHANNEL_SYNCHRONIZATION",
+      "resource": "app.aClaimDone"
+    },
+    {
+      "from_execution_id": "main",
+      "from_event_id": 34,
+      "to_execution_id": "goroutine1",
+      "to_event_id": 42,
+      "kind": "CHANNEL_SYNCHRONIZATION",
+      "resource": "app.aLockHeld"
+    },
+    {
+      "from_execution_id": "goroutine1",
+      "from_event_id": 40,
+      "to_execution_id": "main",
+      "to_event_id": 36,
+      "kind": "CHANNEL_SYNCHRONIZATION",
+      "resource": "app.bLockHeld"
+    },
+    {
+      "from_execution_id": "main",
+      "from_event_id": 40,
+      "to_execution_id": "goroutine1",
+      "to_event_id": 36,
+      "kind": "CHANNEL_SYNCHRONIZATION",
+      "resource": "app.bLockHeld"
+    },
+    {
+      "from_execution_id": "goroutine1",
+      "from_event_id": 34,
+      "to_execution_id": "main",
+      "to_event_id": 42,
+      "kind": "CHANNEL_SYNCHRONIZATION",
+      "resource": "app.aLockHeld"
+    },
+    {
+      "from_execution_id": "main",
+      "from_event_id": 1,
+      "to_execution_id": "goroutine1",
+      "to_event_id": 1,
+      "kind": "SHARED_RESOURCE_CONFLICT",
+      "resource": "Application.counter"
+    }
+  ],
+  "goroutine_launches": [
+    {
+      "caller": "main",
+      "target": "runWorker",
+      "in_loop": false
+    }
+  ],
+  "call_graph": [
+    {
+      "caller": "main",
+      "callee": "runWorker"
+    },
+    {
+      "caller": "main",
+      "callee": "runWorker"
+    }
+  ],
+  "goroutine_executions": [
+    {
+      "id": "main",
+      "kind": "MAIN",
+      "caller": "",
+      "entry": "main",
+      "reachable_functions": [
+        "main",
+        "runWorker"
+      ]
+    },
+    {
+      "id": "goroutine1",
+      "kind": "GOROUTINE",
+      "caller": "main",
+      "entry": "runWorker",
+      "reachable_functions": [
+        "runWorker"
+      ]
+    }
+  ],
+  "execution_events": [
+    {
+      "execution_id": "main",
+      "function": "runWorker",
+      "event_id": 1
+    },
+    {
+      "execution_id": "main",
+      "function": "runWorker",
+      "event_id": 2
+    },
+    {
+      "execution_id": "main",
+      "function": "runWorker",
+      "event_id": 3
+    },
+    {
+      "execution_id": "main",
+      "function": "runWorker",
+      "event_id": 4
+    },
+    {
+      "execution_id": "main",
+      "function": "runWorker",
+      "event_id": 5
+    },
+    {
+      "execution_id": "main",
+      "function": "runWorker",
+      "event_id": 6
+    },
+    {
+      "execution_id": "main",
+      "function": "runWorker",
+      "event_id": 7
+    },
+    {
+      "execution_id": "main",
+      "function": "runWorker",
+      "event_id": 8
+    },
+    {
+      "execution_id": "main",
+      "function": "runWorker",
+      "event_id": 9
+    },
+    {
+      "execution_id": "main",
+      "function": "runWorker",
+      "event_id": 10
+    },
+    {
+      "execution_id": "main",
+      "function": "runWorker",
+      "event_id": 11
+    },
+    {
+      "execution_id": "main",
+      "function": "runWorker",
+      "event_id": 12
+    },
+    {
+      "execution_id": "main",
+      "function": "runWorker",
+      "event_id": 13
+    },
+    {
+      "execution_id": "main",
+      "function": "runWorker",
+      "event_id": 14
+    },
+    {
+      "execution_id": "main",
+      "function": "runWorker",
+      "event_id": 15
+    },
+    {
+      "execution_id": "main",
+      "function": "runWorker",
+      "event_id": 16
+    },
+    {
+      "execution_id": "main",
+      "function": "runWorker",
+      "event_id": 17
+    },
+    {
+      "execution_id": "main",
+      "function": "runWorker",
+      "event_id": 18
+    },
+    {
+      "execution_id": "main",
+      "function": "runWorker",
+      "event_id": 19
+    },
+    {
+      "execution_id": "main",
+      "function": "runWorker",
+      "event_id": 20
+    },
+    {
+      "execution_id": "main",
+      "function": "runWorker",
+      "event_id": 21
+    },
+    {
+      "execution_id": "main",
+      "function": "runWorker",
+      "event_id": 22
+    },
+    {
+      "execution_id": "main",
+      "function": "runWorker",
+      "event_id": 23
+    },
+    {
+      "execution_id": "main",
+      "function": "runWorker",
+      "event_id": 24
+    },
+    {
+      "execution_id": "main",
+      "function": "runWorker",
+      "event_id": 25
+    },
+    {
+      "execution_id": "main",
+      "function": "runWorker",
+      "event_id": 26
+    },
+    {
+      "execution_id": "main",
+      "function": "runWorker",
+      "event_id": 27
+    },
+    {
+      "execution_id": "main",
+      "function": "runWorker",
+      "event_id": 28
+    },
+    {
+      "execution_id": "main",
+      "function": "runWorker",
+      "event_id": 29
+    },
+    {
+      "execution_id": "main",
+      "function": "runWorker",
+      "event_id": 30
+    },
+    {
+      "execution_id": "main",
+      "function": "runWorker",
+      "event_id": 31
+    },
+    {
+      "execution_id": "main",
+      "function": "runWorker",
+      "event_id": 32
+    },
+    {
+      "execution_id": "main",
+      "function": "runWorker",
+      "event_id": 33
+    },
+    {
+      "execution_id": "main",
+      "function": "runWorker",
+      "event_id": 34
+    },
+    {
+      "execution_id": "main",
+      "function": "runWorker",
+      "event_id": 35
+    },
+    {
+      "execution_id": "main",
+      "function": "runWorker",
+      "event_id": 36
+    },
+    {
+      "execution_id": "main",
+      "function": "runWorker",
+      "event_id": 37
+    },
+    {
+      "execution_id": "main",
+      "function": "runWorker",
+      "event_id": 38
+    },
+    {
+      "execution_id": "main",
+      "function": "runWorker",
+      "event_id": 39
+    },
+    {
+      "execution_id": "main",
+      "function": "runWorker",
+      "event_id": 40
+    },
+    {
+      "execution_id": "main",
+      "function": "runWorker",
+      "event_id": 41
+    },
+    {
+      "execution_id": "main",
+      "function": "runWorker",
+      "event_id": 42
+    },
+    {
+      "execution_id": "main",
+      "function": "runWorker",
+      "event_id": 43
+    },
+    {
+      "execution_id": "main",
+      "function": "runWorker",
+      "event_id": 44
+    },
+    {
+      "execution_id": "goroutine1",
+      "function": "runWorker",
+      "event_id": 1
+    },
+    {
+      "execution_id": "goroutine1",
+      "function": "runWorker",
+      "event_id": 2
+    },
+    {
+      "execution_id": "goroutine1",
+      "function": "runWorker",
+      "event_id": 3
+    },
+    {
+      "execution_id": "goroutine1",
+      "function": "runWorker",
+      "event_id": 4
+    },
+    {
+      "execution_id": "goroutine1",
+      "function": "runWorker",
+      "event_id": 5
+    },
+    {
+      "execution_id": "goroutine1",
+      "function": "runWorker",
+      "event_id": 6
+    },
+    {
+      "execution_id": "goroutine1",
+      "function": "runWorker",
+      "event_id": 7
+    },
+    {
+      "execution_id": "goroutine1",
+      "function": "runWorker",
+      "event_id": 8
+    },
+    {
+      "execution_id": "goroutine1",
+      "function": "runWorker",
+      "event_id": 9
+    },
+    {
+      "execution_id": "goroutine1",
+      "function": "runWorker",
+      "event_id": 10
+    },
+    {
+      "execution_id": "goroutine1",
+      "function": "runWorker",
+      "event_id": 11
+    },
+    {
+      "execution_id": "goroutine1",
+      "function": "runWorker",
+      "event_id": 12
+    },
+    {
+      "execution_id": "goroutine1",
+      "function": "runWorker",
+      "event_id": 13
+    },
+    {
+      "execution_id": "goroutine1",
+      "function": "runWorker",
+      "event_id": 14
+    },
+    {
+      "execution_id": "goroutine1",
+      "function": "runWorker",
+      "event_id": 15
+    },
+    {
+      "execution_id": "goroutine1",
+      "function": "runWorker",
+      "event_id": 16
+    },
+    {
+      "execution_id": "goroutine1",
+      "function": "runWorker",
+      "event_id": 17
+    },
+    {
+      "execution_id": "goroutine1",
+      "function": "runWorker",
+      "event_id": 18
+    },
+    {
+      "execution_id": "goroutine1",
+      "function": "runWorker",
+      "event_id": 19
+    },
+    {
+      "execution_id": "goroutine1",
+      "function": "runWorker",
+      "event_id": 20
+    },
+    {
+      "execution_id": "goroutine1",
+      "function": "runWorker",
+      "event_id": 21
+    },
+    {
+      "execution_id": "goroutine1",
+      "function": "runWorker",
+      "event_id": 22
+    },
+    {
+      "execution_id": "goroutine1",
+      "function": "runWorker",
+      "event_id": 23
+    },
+    {
+      "execution_id": "goroutine1",
+      "function": "runWorker",
+      "event_id": 24
+    },
+    {
+      "execution_id": "goroutine1",
+      "function": "runWorker",
+      "event_id": 25
+    },
+    {
+      "execution_id": "goroutine1",
+      "function": "runWorker",
+      "event_id": 26
+    },
+    {
+      "execution_id": "goroutine1",
+      "function": "runWorker",
+      "event_id": 27
+    },
+    {
+      "execution_id": "goroutine1",
+      "function": "runWorker",
+      "event_id": 28
+    },
+    {
+      "execution_id": "goroutine1",
+      "function": "runWorker",
+      "event_id": 29
+    },
+    {
+      "execution_id": "goroutine1",
+      "function": "runWorker",
+      "event_id": 30
+    },
+    {
+      "execution_id": "goroutine1",
+      "function": "runWorker",
+      "event_id": 31
+    },
+    {
+      "execution_id": "goroutine1",
+      "function": "runWorker",
+      "event_id": 32
+    },
+    {
+      "execution_id": "goroutine1",
+      "function": "runWorker",
+      "event_id": 33
+    },
+    {
+      "execution_id": "goroutine1",
+      "function": "runWorker",
+      "event_id": 34
+    },
+    {
+      "execution_id": "goroutine1",
+      "function": "runWorker",
+      "event_id": 35
+    },
+    {
+      "execution_id": "goroutine1",
+      "function": "runWorker",
+      "event_id": 36
+    },
+    {
+      "execution_id": "goroutine1",
+      "function": "runWorker",
+      "event_id": 37
+    },
+    {
+      "execution_id": "goroutine1",
+      "function": "runWorker",
+      "event_id": 38
+    },
+    {
+      "execution_id": "goroutine1",
+      "function": "runWorker",
+      "event_id": 39
+    },
+    {
+      "execution_id": "goroutine1",
+      "function": "runWorker",
+      "event_id": 40
+    },
+    {
+      "execution_id": "goroutine1",
+      "function": "runWorker",
+      "event_id": 41
+    },
+    {
+      "execution_id": "goroutine1",
+      "function": "runWorker",
+      "event_id": 42
+    },
+    {
+      "execution_id": "goroutine1",
+      "function": "runWorker",
+      "event_id": 43
+    },
+    {
+      "execution_id": "goroutine1",
+      "function": "runWorker",
+      "event_id": 44
+    }
+  ]
+}

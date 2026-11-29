@@ -1,0 +1,6 @@
+
+{
+  "signature": "Transfer(accounts *Accounts, debited chan<- struct{}, continueTransfer <-chan struct{})",
+  "pre_condition": "accounts must be non-nil, and accounts.A must contain at least 10 units. The channels must have corresponding communication partners so the transfer can complete.",
+  "post_condition": "After completion, accounts.A must equal its initial value minus 10, and accounts.B must equal its initial value plus 10. The total balance accounts.A + accounts.B must remain unchanged. The transfer must be atomic with respect to concurrent observers, so no observer can see a partially completed transfer."
+}

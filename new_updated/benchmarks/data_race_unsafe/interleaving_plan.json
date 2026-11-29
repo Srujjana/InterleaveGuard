@@ -1,0 +1,76 @@
+{
+  "interleavings": [
+    {
+      "id": "I1",
+      "bug_category": "DATA_RACE",
+      "target_functions": [
+        "Increment"
+      ],
+      "shared_resources": [
+        "Counter.Value"
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "goroutine": "G1",
+          "function": "Increment",
+          "operation": "READ",
+          "resource": "Counter.Value",
+          "event_id": 1,
+          "derived_from_event_id": 1,
+          "source_line": 11
+        },
+        {
+          "order": 2,
+          "goroutine": "G2",
+          "function": "Increment",
+          "operation": "READ",
+          "resource": "Counter.Value",
+          "event_id": 1,
+          "derived_from_event_id": 1,
+          "source_line": 11
+        },
+        {
+          "order": 3,
+          "goroutine": "G1",
+          "function": "Increment",
+          "operation": "WRITE",
+          "resource": "Counter.Value",
+          "event_id": 1,
+          "derived_from_event_id": 1,
+          "source_line": 11
+        },
+        {
+          "order": 4,
+          "goroutine": "G2",
+          "function": "Increment",
+          "operation": "WRITE",
+          "resource": "Counter.Value",
+          "event_id": 1,
+          "derived_from_event_id": 1,
+          "source_line": 11
+        }
+      ],
+      "ordering_constraints": [
+        "G1 read before G1 write",
+        "G2 read before G2 write",
+        "G1 read and G2 read occur concurrently before either write"
+      ],
+      "explanation": "The Increment method performs a read-modify-write operation (c.Value++) without synchronization. When multiple goroutines execute Increment concurrently, their read and write operations on Counter.Value can interleave arbitrarily. Specifically, if G1 and G2 both read the same initial value before either writes back the incremented result, one write will overwrite the other, causing both a data race and a lost update.",
+      "test_plan": {
+        "test_file_name": "interleaveguard_generated_test.go",
+        "instrumentation_required": true,
+        "instrumentation_points": [
+          "Split c.Value++ into explicit read, synchronization barrier, and write steps."
+        ],
+        "test_code": "package scenario\n\nimport (\n\t\"sync\"\n\t\"testing\"\n)\n\nfunc TestInterleaveGuard_IncrementRace(t *testing.T) {\n\tc := &Counter{}\n\tvar wg sync.WaitGroup\n\n\tread1 := make(chan struct{})\n\tread2 := make(chan struct{})\n\trelease := make(chan struct{})\n\n\twg.Add(2)\n\n\tvar val1, val2 int\n\n\tgo func() {\n\t\tdefer wg.Done()\n\t\tval1 = c.Value\n\t\tclose(read1)\n\t\t<-release\n\t\tc.Value = val1 + 1\n\t}()\n\n\tgo func() {\n\t\tdefer wg.Done()\n\t\tval2 = c.Value\n\t\tclose(read2)\n\t\t<-release\n\t\tc.Value = val2 + 1\n\t}()\n\n\t<-read1\n\t<-read2\n\tclose(release)\n\n\twg.Wait()\n}",
+        "test_type": "INSTRUMENTED_REPRODUCTION",
+        "expected_result": "A data race on Counter.Value will be reported by the Go race detector, and the final value of c.Value will be 1 instead of 2 due to the lost update.",
+        "validation_command": "go test -race -run TestInterleaveGuard_IncrementRace"
+      },
+      "limitations": [
+        "This instrumented test demonstrates the operation's interleaving pattern and potential lost update, but does not directly test the original unmodified Increment method."
+      ]
+    }
+  ]
+}
