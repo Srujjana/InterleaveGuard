@@ -1,8 +1,12 @@
 {
-  "file": "./benchmarks/integrated_app",
+  "file": "./new_updated/benchmarks/integrated_app",
   "functions": [
     {
       "name": "runWorker",
+      "parameters": [
+        "app",
+        "worker"
+      ],
       "events": [
         {
           "id": 1,
@@ -464,408 +468,1697 @@
   ],
   "dependencies": [
     {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "from_trace_id": "main#trace1",
       "from_event_id": 1,
+      "to_execution_id": "main",
+      "to_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "to_trace_id": "main#trace1",
       "to_event_id": 2,
       "kind": "PROGRAM_ORDER"
     },
     {
-      "from_event_id": 1,
-      "to_event_id": 6,
-      "kind": "PROGRAM_ORDER"
-    },
-    {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "from_trace_id": "main#trace1",
       "from_event_id": 2,
+      "to_execution_id": "main",
+      "to_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "to_trace_id": "main#trace1",
       "to_event_id": 3,
       "kind": "PROGRAM_ORDER"
     },
     {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "from_trace_id": "main#trace1",
       "from_event_id": 3,
+      "to_execution_id": "main",
+      "to_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "to_trace_id": "main#trace1",
       "to_event_id": 4,
       "kind": "PROGRAM_ORDER"
     },
     {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "from_trace_id": "main#trace1",
       "from_event_id": 4,
+      "to_execution_id": "main",
+      "to_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "to_trace_id": "main#trace1",
       "to_event_id": 5,
       "kind": "PROGRAM_ORDER"
     },
     {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "from_trace_id": "main#trace1",
       "from_event_id": 5,
+      "to_execution_id": "main",
+      "to_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "to_trace_id": "main#trace1",
       "to_event_id": 10,
       "kind": "PROGRAM_ORDER"
     },
     {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "from_trace_id": "main#trace1",
       "from_event_id": 10,
+      "to_execution_id": "main",
+      "to_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "to_trace_id": "main#trace1",
       "to_event_id": 11,
       "kind": "PROGRAM_ORDER"
     },
     {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "from_trace_id": "main#trace1",
       "from_event_id": 11,
+      "to_execution_id": "main",
+      "to_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "to_trace_id": "main#trace1",
       "to_event_id": 12,
       "kind": "PROGRAM_ORDER"
     },
     {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "from_trace_id": "main#trace1",
       "from_event_id": 12,
+      "to_execution_id": "main",
+      "to_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "to_trace_id": "main#trace1",
       "to_event_id": 13,
       "kind": "PROGRAM_ORDER"
     },
     {
-      "from_event_id": 12,
-      "to_event_id": 17,
-      "kind": "PROGRAM_ORDER"
-    },
-    {
-      "from_event_id": 6,
-      "to_event_id": 7,
-      "kind": "PROGRAM_ORDER"
-    },
-    {
-      "from_event_id": 7,
-      "to_event_id": 8,
-      "kind": "PROGRAM_ORDER"
-    },
-    {
-      "from_event_id": 8,
-      "to_event_id": 9,
-      "kind": "PROGRAM_ORDER"
-    },
-    {
-      "from_event_id": 9,
-      "to_event_id": 10,
-      "kind": "PROGRAM_ORDER"
-    },
-    {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "from_trace_id": "main#trace1",
       "from_event_id": 13,
+      "to_execution_id": "main",
+      "to_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "to_trace_id": "main#trace1",
       "to_event_id": 14,
       "kind": "PROGRAM_ORDER"
     },
     {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "from_trace_id": "main#trace1",
       "from_event_id": 14,
+      "to_execution_id": "main",
+      "to_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "to_trace_id": "main#trace1",
       "to_event_id": 15,
       "kind": "PROGRAM_ORDER"
     },
     {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "from_trace_id": "main#trace1",
       "from_event_id": 15,
+      "to_execution_id": "main",
+      "to_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "to_trace_id": "main#trace1",
       "to_event_id": 16,
       "kind": "PROGRAM_ORDER"
     },
     {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "from_trace_id": "main#trace1",
       "from_event_id": 16,
+      "to_execution_id": "main",
+      "to_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "to_trace_id": "main#trace1",
       "to_event_id": 21,
       "kind": "PROGRAM_ORDER"
     },
     {
-      "from_event_id": 16,
-      "to_event_id": 25,
-      "kind": "PROGRAM_ORDER"
-    },
-    {
-      "from_event_id": 16,
-      "to_event_id": 29,
-      "kind": "PROGRAM_ORDER"
-    },
-    {
-      "from_event_id": 17,
-      "to_event_id": 18,
-      "kind": "PROGRAM_ORDER"
-    },
-    {
-      "from_event_id": 18,
-      "to_event_id": 19,
-      "kind": "PROGRAM_ORDER"
-    },
-    {
-      "from_event_id": 19,
-      "to_event_id": 20,
-      "kind": "PROGRAM_ORDER"
-    },
-    {
-      "from_event_id": 20,
-      "to_event_id": 21,
-      "kind": "PROGRAM_ORDER"
-    },
-    {
-      "from_event_id": 20,
-      "to_event_id": 25,
-      "kind": "PROGRAM_ORDER"
-    },
-    {
-      "from_event_id": 20,
-      "to_event_id": 29,
-      "kind": "PROGRAM_ORDER"
-    },
-    {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "from_trace_id": "main#trace1",
       "from_event_id": 21,
+      "to_execution_id": "main",
+      "to_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "to_trace_id": "main#trace1",
       "to_event_id": 22,
       "kind": "PROGRAM_ORDER"
     },
     {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "from_trace_id": "main#trace1",
       "from_event_id": 22,
+      "to_execution_id": "main",
+      "to_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "to_trace_id": "main#trace1",
       "to_event_id": 23,
       "kind": "PROGRAM_ORDER"
     },
     {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "from_trace_id": "main#trace1",
       "from_event_id": 23,
+      "to_execution_id": "main",
+      "to_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "to_trace_id": "main#trace1",
       "to_event_id": 24,
       "kind": "PROGRAM_ORDER"
     },
     {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "from_trace_id": "main#trace1",
       "from_event_id": 24,
+      "to_execution_id": "main",
+      "to_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "to_trace_id": "main#trace1",
       "to_event_id": 25,
       "kind": "PROGRAM_ORDER"
     },
     {
-      "from_event_id": 24,
-      "to_event_id": 29,
-      "kind": "PROGRAM_ORDER"
-    },
-    {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "from_trace_id": "main#trace1",
       "from_event_id": 25,
+      "to_execution_id": "main",
+      "to_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "to_trace_id": "main#trace1",
       "to_event_id": 26,
       "kind": "PROGRAM_ORDER"
     },
     {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "from_trace_id": "main#trace1",
       "from_event_id": 26,
+      "to_execution_id": "main",
+      "to_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "to_trace_id": "main#trace1",
       "to_event_id": 27,
       "kind": "PROGRAM_ORDER"
     },
     {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "from_trace_id": "main#trace1",
       "from_event_id": 27,
+      "to_execution_id": "main",
+      "to_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "to_trace_id": "main#trace1",
       "to_event_id": 28,
       "kind": "PROGRAM_ORDER"
     },
     {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "from_trace_id": "main#trace1",
       "from_event_id": 28,
+      "to_execution_id": "main",
+      "to_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "to_trace_id": "main#trace1",
       "to_event_id": 33,
       "kind": "PROGRAM_ORDER"
     },
     {
-      "from_event_id": 28,
-      "to_event_id": 39,
-      "kind": "PROGRAM_ORDER"
-    },
-    {
-      "from_event_id": 29,
-      "to_event_id": 30,
-      "kind": "PROGRAM_ORDER"
-    },
-    {
-      "from_event_id": 30,
-      "to_event_id": 31,
-      "kind": "PROGRAM_ORDER"
-    },
-    {
-      "from_event_id": 31,
-      "to_event_id": 32,
-      "kind": "PROGRAM_ORDER"
-    },
-    {
-      "from_event_id": 32,
-      "to_event_id": 33,
-      "kind": "PROGRAM_ORDER"
-    },
-    {
-      "from_event_id": 32,
-      "to_event_id": 39,
-      "kind": "PROGRAM_ORDER"
-    },
-    {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "from_trace_id": "main#trace1",
       "from_event_id": 33,
+      "to_execution_id": "main",
+      "to_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "to_trace_id": "main#trace1",
       "to_event_id": 34,
       "kind": "PROGRAM_ORDER"
     },
     {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "from_trace_id": "main#trace1",
       "from_event_id": 34,
+      "to_execution_id": "main",
+      "to_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "to_trace_id": "main#trace1",
       "to_event_id": 35,
       "kind": "PROGRAM_ORDER"
     },
     {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "from_trace_id": "main#trace1",
       "from_event_id": 35,
+      "to_execution_id": "main",
+      "to_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "to_trace_id": "main#trace1",
       "to_event_id": 36,
       "kind": "PROGRAM_ORDER"
     },
     {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "from_trace_id": "main#trace1",
       "from_event_id": 36,
+      "to_execution_id": "main",
+      "to_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "to_trace_id": "main#trace1",
       "to_event_id": 37,
       "kind": "PROGRAM_ORDER"
     },
     {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "from_trace_id": "main#trace1",
       "from_event_id": 37,
+      "to_execution_id": "main",
+      "to_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "to_trace_id": "main#trace1",
       "to_event_id": 38,
       "kind": "PROGRAM_ORDER"
     },
     {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "from_trace_id": "main#trace2",
+      "from_event_id": 1,
+      "to_execution_id": "main",
+      "to_context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "to_trace_id": "main#trace2",
+      "to_event_id": 2,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "from_trace_id": "main#trace2",
+      "from_event_id": 2,
+      "to_execution_id": "main",
+      "to_context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "to_trace_id": "main#trace2",
+      "to_event_id": 3,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "from_trace_id": "main#trace2",
+      "from_event_id": 3,
+      "to_execution_id": "main",
+      "to_context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "to_trace_id": "main#trace2",
+      "to_event_id": 4,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "from_trace_id": "main#trace2",
+      "from_event_id": 4,
+      "to_execution_id": "main",
+      "to_context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "to_trace_id": "main#trace2",
+      "to_event_id": 5,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "from_trace_id": "main#trace2",
+      "from_event_id": 5,
+      "to_execution_id": "main",
+      "to_context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "to_trace_id": "main#trace2",
+      "to_event_id": 10,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "from_trace_id": "main#trace2",
+      "from_event_id": 10,
+      "to_execution_id": "main",
+      "to_context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "to_trace_id": "main#trace2",
+      "to_event_id": 11,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "from_trace_id": "main#trace2",
+      "from_event_id": 11,
+      "to_execution_id": "main",
+      "to_context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "to_trace_id": "main#trace2",
+      "to_event_id": 12,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "from_trace_id": "main#trace2",
+      "from_event_id": 12,
+      "to_execution_id": "main",
+      "to_context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "to_trace_id": "main#trace2",
+      "to_event_id": 13,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "from_trace_id": "main#trace2",
+      "from_event_id": 13,
+      "to_execution_id": "main",
+      "to_context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "to_trace_id": "main#trace2",
+      "to_event_id": 14,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "from_trace_id": "main#trace2",
+      "from_event_id": 14,
+      "to_execution_id": "main",
+      "to_context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "to_trace_id": "main#trace2",
+      "to_event_id": 15,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "from_trace_id": "main#trace2",
+      "from_event_id": 15,
+      "to_execution_id": "main",
+      "to_context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "to_trace_id": "main#trace2",
+      "to_event_id": 16,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "from_trace_id": "main#trace2",
+      "from_event_id": 16,
+      "to_execution_id": "main",
+      "to_context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "to_trace_id": "main#trace2",
+      "to_event_id": 25,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "from_trace_id": "main#trace2",
+      "from_event_id": 25,
+      "to_execution_id": "main",
+      "to_context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "to_trace_id": "main#trace2",
+      "to_event_id": 26,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "from_trace_id": "main#trace2",
+      "from_event_id": 26,
+      "to_execution_id": "main",
+      "to_context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "to_trace_id": "main#trace2",
+      "to_event_id": 27,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "from_trace_id": "main#trace2",
+      "from_event_id": 27,
+      "to_execution_id": "main",
+      "to_context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "to_trace_id": "main#trace2",
+      "to_event_id": 28,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "from_trace_id": "main#trace2",
+      "from_event_id": 28,
+      "to_execution_id": "main",
+      "to_context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "to_trace_id": "main#trace2",
+      "to_event_id": 33,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "from_trace_id": "main#trace2",
+      "from_event_id": 33,
+      "to_execution_id": "main",
+      "to_context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "to_trace_id": "main#trace2",
+      "to_event_id": 34,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "from_trace_id": "main#trace2",
+      "from_event_id": 34,
+      "to_execution_id": "main",
+      "to_context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "to_trace_id": "main#trace2",
+      "to_event_id": 35,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "from_trace_id": "main#trace2",
+      "from_event_id": 35,
+      "to_execution_id": "main",
+      "to_context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "to_trace_id": "main#trace2",
+      "to_event_id": 36,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "from_trace_id": "main#trace2",
+      "from_event_id": 36,
+      "to_execution_id": "main",
+      "to_context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "to_trace_id": "main#trace2",
+      "to_event_id": 37,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "from_trace_id": "main#trace2",
+      "from_event_id": 37,
+      "to_execution_id": "main",
+      "to_context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "to_trace_id": "main#trace2",
+      "to_event_id": 38,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_execution_id": "goroutine1",
+      "from_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "from_trace_id": "goroutine1#trace1",
+      "from_event_id": 1,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace1",
+      "to_event_id": 6,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_execution_id": "goroutine1",
+      "from_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "from_trace_id": "goroutine1#trace1",
+      "from_event_id": 6,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace1",
+      "to_event_id": 7,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_execution_id": "goroutine1",
+      "from_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "from_trace_id": "goroutine1#trace1",
+      "from_event_id": 7,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace1",
+      "to_event_id": 8,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_execution_id": "goroutine1",
+      "from_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "from_trace_id": "goroutine1#trace1",
+      "from_event_id": 8,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace1",
+      "to_event_id": 9,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_execution_id": "goroutine1",
+      "from_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "from_trace_id": "goroutine1#trace1",
+      "from_event_id": 9,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace1",
+      "to_event_id": 10,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_execution_id": "goroutine1",
+      "from_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "from_trace_id": "goroutine1#trace1",
+      "from_event_id": 10,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace1",
+      "to_event_id": 11,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_execution_id": "goroutine1",
+      "from_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "from_trace_id": "goroutine1#trace1",
+      "from_event_id": 11,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace1",
+      "to_event_id": 12,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_execution_id": "goroutine1",
+      "from_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "from_trace_id": "goroutine1#trace1",
+      "from_event_id": 12,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace1",
+      "to_event_id": 17,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_execution_id": "goroutine1",
+      "from_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "from_trace_id": "goroutine1#trace1",
+      "from_event_id": 17,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace1",
+      "to_event_id": 18,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_execution_id": "goroutine1",
+      "from_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "from_trace_id": "goroutine1#trace1",
+      "from_event_id": 18,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace1",
+      "to_event_id": 19,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_execution_id": "goroutine1",
+      "from_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "from_trace_id": "goroutine1#trace1",
+      "from_event_id": 19,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace1",
+      "to_event_id": 20,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_execution_id": "goroutine1",
+      "from_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "from_trace_id": "goroutine1#trace1",
+      "from_event_id": 20,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace1",
+      "to_event_id": 21,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_execution_id": "goroutine1",
+      "from_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "from_trace_id": "goroutine1#trace1",
+      "from_event_id": 21,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace1",
+      "to_event_id": 22,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_execution_id": "goroutine1",
+      "from_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "from_trace_id": "goroutine1#trace1",
+      "from_event_id": 22,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace1",
+      "to_event_id": 23,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_execution_id": "goroutine1",
+      "from_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "from_trace_id": "goroutine1#trace1",
+      "from_event_id": 23,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace1",
+      "to_event_id": 24,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_execution_id": "goroutine1",
+      "from_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "from_trace_id": "goroutine1#trace1",
+      "from_event_id": 24,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace1",
+      "to_event_id": 29,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_execution_id": "goroutine1",
+      "from_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "from_trace_id": "goroutine1#trace1",
+      "from_event_id": 29,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace1",
+      "to_event_id": 30,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_execution_id": "goroutine1",
+      "from_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "from_trace_id": "goroutine1#trace1",
+      "from_event_id": 30,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace1",
+      "to_event_id": 31,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_execution_id": "goroutine1",
+      "from_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "from_trace_id": "goroutine1#trace1",
+      "from_event_id": 31,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace1",
+      "to_event_id": 32,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_execution_id": "goroutine1",
+      "from_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "from_trace_id": "goroutine1#trace1",
+      "from_event_id": 32,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace1",
+      "to_event_id": 39,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_execution_id": "goroutine1",
+      "from_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "from_trace_id": "goroutine1#trace1",
       "from_event_id": 39,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace1",
       "to_event_id": 40,
       "kind": "PROGRAM_ORDER"
     },
     {
+      "from_execution_id": "goroutine1",
+      "from_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "from_trace_id": "goroutine1#trace1",
       "from_event_id": 40,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace1",
       "to_event_id": 41,
       "kind": "PROGRAM_ORDER"
     },
     {
+      "from_execution_id": "goroutine1",
+      "from_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "from_trace_id": "goroutine1#trace1",
       "from_event_id": 41,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace1",
       "to_event_id": 42,
       "kind": "PROGRAM_ORDER"
     },
     {
+      "from_execution_id": "goroutine1",
+      "from_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "from_trace_id": "goroutine1#trace1",
       "from_event_id": 42,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace1",
       "to_event_id": 43,
       "kind": "PROGRAM_ORDER"
     },
     {
+      "from_execution_id": "goroutine1",
+      "from_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "from_trace_id": "goroutine1#trace1",
       "from_event_id": 43,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace1",
+      "to_event_id": 44,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_execution_id": "goroutine1",
+      "from_context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "from_trace_id": "goroutine1#trace2",
+      "from_event_id": 1,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace2",
+      "to_event_id": 6,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_execution_id": "goroutine1",
+      "from_context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "from_trace_id": "goroutine1#trace2",
+      "from_event_id": 6,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace2",
+      "to_event_id": 7,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_execution_id": "goroutine1",
+      "from_context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "from_trace_id": "goroutine1#trace2",
+      "from_event_id": 7,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace2",
+      "to_event_id": 8,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_execution_id": "goroutine1",
+      "from_context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "from_trace_id": "goroutine1#trace2",
+      "from_event_id": 8,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace2",
+      "to_event_id": 9,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_execution_id": "goroutine1",
+      "from_context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "from_trace_id": "goroutine1#trace2",
+      "from_event_id": 9,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace2",
+      "to_event_id": 10,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_execution_id": "goroutine1",
+      "from_context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "from_trace_id": "goroutine1#trace2",
+      "from_event_id": 10,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace2",
+      "to_event_id": 11,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_execution_id": "goroutine1",
+      "from_context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "from_trace_id": "goroutine1#trace2",
+      "from_event_id": 11,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace2",
+      "to_event_id": 12,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_execution_id": "goroutine1",
+      "from_context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "from_trace_id": "goroutine1#trace2",
+      "from_event_id": 12,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace2",
+      "to_event_id": 17,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_execution_id": "goroutine1",
+      "from_context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "from_trace_id": "goroutine1#trace2",
+      "from_event_id": 17,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace2",
+      "to_event_id": 18,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_execution_id": "goroutine1",
+      "from_context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "from_trace_id": "goroutine1#trace2",
+      "from_event_id": 18,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace2",
+      "to_event_id": 19,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_execution_id": "goroutine1",
+      "from_context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "from_trace_id": "goroutine1#trace2",
+      "from_event_id": 19,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace2",
+      "to_event_id": 20,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_execution_id": "goroutine1",
+      "from_context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "from_trace_id": "goroutine1#trace2",
+      "from_event_id": 20,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace2",
+      "to_event_id": 29,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_execution_id": "goroutine1",
+      "from_context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "from_trace_id": "goroutine1#trace2",
+      "from_event_id": 29,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace2",
+      "to_event_id": 30,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_execution_id": "goroutine1",
+      "from_context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "from_trace_id": "goroutine1#trace2",
+      "from_event_id": 30,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace2",
+      "to_event_id": 31,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_execution_id": "goroutine1",
+      "from_context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "from_trace_id": "goroutine1#trace2",
+      "from_event_id": 31,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace2",
+      "to_event_id": 32,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_execution_id": "goroutine1",
+      "from_context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "from_trace_id": "goroutine1#trace2",
+      "from_event_id": 32,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace2",
+      "to_event_id": 39,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_execution_id": "goroutine1",
+      "from_context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "from_trace_id": "goroutine1#trace2",
+      "from_event_id": 39,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace2",
+      "to_event_id": 40,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_execution_id": "goroutine1",
+      "from_context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "from_trace_id": "goroutine1#trace2",
+      "from_event_id": 40,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace2",
+      "to_event_id": 41,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_execution_id": "goroutine1",
+      "from_context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "from_trace_id": "goroutine1#trace2",
+      "from_event_id": 41,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace2",
+      "to_event_id": 42,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_execution_id": "goroutine1",
+      "from_context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "from_trace_id": "goroutine1#trace2",
+      "from_event_id": 42,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace2",
+      "to_event_id": 43,
+      "kind": "PROGRAM_ORDER"
+    },
+    {
+      "from_execution_id": "goroutine1",
+      "from_context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "from_trace_id": "goroutine1#trace2",
+      "from_event_id": 43,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace2",
       "to_event_id": 44,
       "kind": "PROGRAM_ORDER"
     },
     {
       "from_execution_id": "main",
-      "from_event_id": 11,
-      "to_execution_id": "goroutine1",
-      "to_event_id": 22,
-      "kind": "ATOMICITY_VIOLATION",
-      "resource": "Application.jobClaimed"
-    },
-    {
-      "from_execution_id": "goroutine1",
-      "from_event_id": 11,
-      "to_execution_id": "main",
-      "to_event_id": 22,
-      "kind": "ATOMICITY_VIOLATION",
-      "resource": "Application.jobClaimed"
-    },
-    {
-      "from_execution_id": "main",
-      "from_event_id": 2,
-      "to_execution_id": "goroutine1",
-      "to_event_id": 8,
-      "kind": "CHANNEL_SYNCHRONIZATION",
-      "resource": "app.aRaceDone"
-    },
-    {
-      "from_execution_id": "goroutine1",
-      "from_event_id": 6,
-      "to_execution_id": "main",
-      "to_event_id": 4,
-      "kind": "CHANNEL_SYNCHRONIZATION",
-      "resource": "app.bRaceDone"
-    },
-    {
-      "from_execution_id": "main",
-      "from_event_id": 6,
-      "to_execution_id": "goroutine1",
-      "to_event_id": 4,
-      "kind": "CHANNEL_SYNCHRONIZATION",
-      "resource": "app.bRaceDone"
-    },
-    {
-      "from_execution_id": "goroutine1",
-      "from_event_id": 2,
-      "to_execution_id": "main",
-      "to_event_id": 8,
-      "kind": "CHANNEL_SYNCHRONIZATION",
-      "resource": "app.aRaceDone"
-    },
-    {
-      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "from_trace_id": "main#trace1",
       "from_event_id": 13,
       "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace1",
       "to_event_id": 19,
       "kind": "CHANNEL_SYNCHRONIZATION",
       "resource": "app.aChecked"
     },
     {
       "from_execution_id": "goroutine1",
+      "from_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "from_trace_id": "goroutine1#trace1",
       "from_event_id": 17,
       "to_execution_id": "main",
+      "to_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "to_trace_id": "main#trace1",
       "to_event_id": 15,
       "kind": "CHANNEL_SYNCHRONIZATION",
       "resource": "app.bChecked"
     },
     {
       "from_execution_id": "main",
-      "from_event_id": 17,
+      "from_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "from_trace_id": "main#trace1",
+      "from_event_id": 25,
       "to_execution_id": "goroutine1",
-      "to_event_id": 15,
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace1",
+      "to_event_id": 31,
       "kind": "CHANNEL_SYNCHRONIZATION",
-      "resource": "app.bChecked"
+      "resource": "app.aClaimDone"
     },
     {
       "from_execution_id": "goroutine1",
-      "from_event_id": 13,
+      "from_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "from_trace_id": "goroutine1#trace1",
+      "from_event_id": 29,
       "to_execution_id": "main",
+      "to_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "to_trace_id": "main#trace1",
+      "to_event_id": 27,
+      "kind": "CHANNEL_SYNCHRONIZATION",
+      "resource": "app.bClaimDone"
+    },
+    {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "from_trace_id": "main#trace1",
+      "from_event_id": 34,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace1",
+      "to_event_id": 42,
+      "kind": "CHANNEL_SYNCHRONIZATION",
+      "resource": "app.aLockHeld"
+    },
+    {
+      "from_execution_id": "goroutine1",
+      "from_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "from_trace_id": "goroutine1#trace1",
+      "from_event_id": 40,
+      "to_execution_id": "main",
+      "to_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "to_trace_id": "main#trace1",
+      "to_event_id": 36,
+      "kind": "CHANNEL_SYNCHRONIZATION",
+      "resource": "app.bLockHeld"
+    },
+    {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "from_trace_id": "main#trace1",
+      "from_event_id": 2,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace1",
+      "to_event_id": 8,
+      "kind": "CHANNEL_SYNCHRONIZATION",
+      "resource": "app.aRaceDone"
+    },
+    {
+      "from_execution_id": "goroutine1",
+      "from_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "from_trace_id": "goroutine1#trace1",
+      "from_event_id": 6,
+      "to_execution_id": "main",
+      "to_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "to_trace_id": "main#trace1",
+      "to_event_id": 4,
+      "kind": "CHANNEL_SYNCHRONIZATION",
+      "resource": "app.bRaceDone"
+    },
+    {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "from_trace_id": "main#trace1",
+      "from_event_id": 2,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace2",
+      "to_event_id": 8,
+      "kind": "CHANNEL_SYNCHRONIZATION",
+      "resource": "app.aRaceDone"
+    },
+    {
+      "from_execution_id": "goroutine1",
+      "from_context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "from_trace_id": "goroutine1#trace2",
+      "from_event_id": 6,
+      "to_execution_id": "main",
+      "to_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "to_trace_id": "main#trace1",
+      "to_event_id": 4,
+      "kind": "CHANNEL_SYNCHRONIZATION",
+      "resource": "app.bRaceDone"
+    },
+    {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "from_trace_id": "main#trace1",
+      "from_event_id": 13,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace2",
       "to_event_id": 19,
       "kind": "CHANNEL_SYNCHRONIZATION",
       "resource": "app.aChecked"
     },
     {
+      "from_execution_id": "goroutine1",
+      "from_context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "from_trace_id": "goroutine1#trace2",
+      "from_event_id": 17,
+      "to_execution_id": "main",
+      "to_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "to_trace_id": "main#trace1",
+      "to_event_id": 15,
+      "kind": "CHANNEL_SYNCHRONIZATION",
+      "resource": "app.bChecked"
+    },
+    {
       "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "from_trace_id": "main#trace1",
       "from_event_id": 25,
       "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace2",
       "to_event_id": 31,
       "kind": "CHANNEL_SYNCHRONIZATION",
       "resource": "app.aClaimDone"
     },
     {
       "from_execution_id": "goroutine1",
+      "from_context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "from_trace_id": "goroutine1#trace2",
       "from_event_id": 29,
       "to_execution_id": "main",
+      "to_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "to_trace_id": "main#trace1",
       "to_event_id": 27,
       "kind": "CHANNEL_SYNCHRONIZATION",
       "resource": "app.bClaimDone"
     },
     {
       "from_execution_id": "main",
-      "from_event_id": 29,
+      "from_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "from_trace_id": "main#trace1",
+      "from_event_id": 34,
       "to_execution_id": "goroutine1",
-      "to_event_id": 27,
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace2",
+      "to_event_id": 42,
       "kind": "CHANNEL_SYNCHRONIZATION",
-      "resource": "app.bClaimDone"
+      "resource": "app.aLockHeld"
     },
     {
       "from_execution_id": "goroutine1",
-      "from_event_id": 25,
+      "from_context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "from_trace_id": "goroutine1#trace2",
+      "from_event_id": 40,
       "to_execution_id": "main",
+      "to_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "to_trace_id": "main#trace1",
+      "to_event_id": 36,
+      "kind": "CHANNEL_SYNCHRONIZATION",
+      "resource": "app.bLockHeld"
+    },
+    {
+      "from_execution_id": "goroutine1",
+      "from_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "from_trace_id": "goroutine1#trace1",
+      "from_event_id": 40,
+      "to_execution_id": "main",
+      "to_context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "to_trace_id": "main#trace2",
+      "to_event_id": 36,
+      "kind": "CHANNEL_SYNCHRONIZATION",
+      "resource": "app.bLockHeld"
+    },
+    {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "from_trace_id": "main#trace2",
+      "from_event_id": 2,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace1",
+      "to_event_id": 8,
+      "kind": "CHANNEL_SYNCHRONIZATION",
+      "resource": "app.aRaceDone"
+    },
+    {
+      "from_execution_id": "goroutine1",
+      "from_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "from_trace_id": "goroutine1#trace1",
+      "from_event_id": 6,
+      "to_execution_id": "main",
+      "to_context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "to_trace_id": "main#trace2",
+      "to_event_id": 4,
+      "kind": "CHANNEL_SYNCHRONIZATION",
+      "resource": "app.bRaceDone"
+    },
+    {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "from_trace_id": "main#trace2",
+      "from_event_id": 13,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace1",
+      "to_event_id": 19,
+      "kind": "CHANNEL_SYNCHRONIZATION",
+      "resource": "app.aChecked"
+    },
+    {
+      "from_execution_id": "goroutine1",
+      "from_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "from_trace_id": "goroutine1#trace1",
+      "from_event_id": 17,
+      "to_execution_id": "main",
+      "to_context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "to_trace_id": "main#trace2",
+      "to_event_id": 15,
+      "kind": "CHANNEL_SYNCHRONIZATION",
+      "resource": "app.bChecked"
+    },
+    {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "from_trace_id": "main#trace2",
+      "from_event_id": 25,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace1",
       "to_event_id": 31,
       "kind": "CHANNEL_SYNCHRONIZATION",
       "resource": "app.aClaimDone"
     },
     {
-      "from_execution_id": "main",
-      "from_event_id": 34,
-      "to_execution_id": "goroutine1",
-      "to_event_id": 42,
-      "kind": "CHANNEL_SYNCHRONIZATION",
-      "resource": "app.aLockHeld"
-    },
-    {
       "from_execution_id": "goroutine1",
-      "from_event_id": 40,
+      "from_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "from_trace_id": "goroutine1#trace1",
+      "from_event_id": 29,
       "to_execution_id": "main",
-      "to_event_id": 36,
+      "to_context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "to_trace_id": "main#trace2",
+      "to_event_id": 27,
       "kind": "CHANNEL_SYNCHRONIZATION",
-      "resource": "app.bLockHeld"
+      "resource": "app.bClaimDone"
     },
     {
       "from_execution_id": "main",
-      "from_event_id": 40,
-      "to_execution_id": "goroutine1",
-      "to_event_id": 36,
-      "kind": "CHANNEL_SYNCHRONIZATION",
-      "resource": "app.bLockHeld"
-    },
-    {
-      "from_execution_id": "goroutine1",
+      "from_context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "from_trace_id": "main#trace2",
       "from_event_id": 34,
-      "to_execution_id": "main",
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace1",
       "to_event_id": 42,
       "kind": "CHANNEL_SYNCHRONIZATION",
       "resource": "app.aLockHeld"
     },
     {
       "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "from_trace_id": "main#trace2",
+      "from_event_id": 13,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace2",
+      "to_event_id": 19,
+      "kind": "CHANNEL_SYNCHRONIZATION",
+      "resource": "app.aChecked"
+    },
+    {
+      "from_execution_id": "goroutine1",
+      "from_context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "from_trace_id": "goroutine1#trace2",
+      "from_event_id": 17,
+      "to_execution_id": "main",
+      "to_context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "to_trace_id": "main#trace2",
+      "to_event_id": 15,
+      "kind": "CHANNEL_SYNCHRONIZATION",
+      "resource": "app.bChecked"
+    },
+    {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "from_trace_id": "main#trace2",
+      "from_event_id": 25,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace2",
+      "to_event_id": 31,
+      "kind": "CHANNEL_SYNCHRONIZATION",
+      "resource": "app.aClaimDone"
+    },
+    {
+      "from_execution_id": "goroutine1",
+      "from_context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "from_trace_id": "goroutine1#trace2",
+      "from_event_id": 29,
+      "to_execution_id": "main",
+      "to_context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "to_trace_id": "main#trace2",
+      "to_event_id": 27,
+      "kind": "CHANNEL_SYNCHRONIZATION",
+      "resource": "app.bClaimDone"
+    },
+    {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "from_trace_id": "main#trace2",
+      "from_event_id": 34,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace2",
+      "to_event_id": 42,
+      "kind": "CHANNEL_SYNCHRONIZATION",
+      "resource": "app.aLockHeld"
+    },
+    {
+      "from_execution_id": "goroutine1",
+      "from_context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "from_trace_id": "goroutine1#trace2",
+      "from_event_id": 40,
+      "to_execution_id": "main",
+      "to_context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "to_trace_id": "main#trace2",
+      "to_event_id": 36,
+      "kind": "CHANNEL_SYNCHRONIZATION",
+      "resource": "app.bLockHeld"
+    },
+    {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "from_trace_id": "main#trace2",
+      "from_event_id": 2,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace2",
+      "to_event_id": 8,
+      "kind": "CHANNEL_SYNCHRONIZATION",
+      "resource": "app.aRaceDone"
+    },
+    {
+      "from_execution_id": "goroutine1",
+      "from_context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "from_trace_id": "goroutine1#trace2",
+      "from_event_id": 6,
+      "to_execution_id": "main",
+      "to_context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "to_trace_id": "main#trace2",
+      "to_event_id": 4,
+      "kind": "CHANNEL_SYNCHRONIZATION",
+      "resource": "app.bRaceDone"
+    },
+    {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "from_trace_id": "main#trace1",
+      "from_event_id": 10,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace1",
+      "to_event_id": 10,
+      "kind": "MUTEX_EXCLUSION",
+      "resource": "app.claimMu"
+    },
+    {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "from_trace_id": "main#trace1",
+      "from_event_id": 10,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace1",
+      "to_event_id": 21,
+      "kind": "MUTEX_EXCLUSION",
+      "resource": "app.claimMu"
+    },
+    {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "from_trace_id": "main#trace1",
+      "from_event_id": 21,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace1",
+      "to_event_id": 10,
+      "kind": "MUTEX_EXCLUSION",
+      "resource": "app.claimMu"
+    },
+    {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "from_trace_id": "main#trace1",
+      "from_event_id": 21,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace1",
+      "to_event_id": 21,
+      "kind": "MUTEX_EXCLUSION",
+      "resource": "app.claimMu"
+    },
+    {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "from_trace_id": "main#trace1",
+      "from_event_id": 33,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace1",
+      "to_event_id": 44,
+      "kind": "MUTEX_EXCLUSION",
+      "resource": "app.lockA"
+    },
+    {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "from_trace_id": "main#trace1",
+      "from_event_id": 38,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace1",
+      "to_event_id": 39,
+      "kind": "MUTEX_EXCLUSION",
+      "resource": "app.lockB"
+    },
+    {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "from_trace_id": "main#trace1",
+      "from_event_id": 10,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace2",
+      "to_event_id": 10,
+      "kind": "MUTEX_EXCLUSION",
+      "resource": "app.claimMu"
+    },
+    {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "from_trace_id": "main#trace1",
+      "from_event_id": 21,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace2",
+      "to_event_id": 10,
+      "kind": "MUTEX_EXCLUSION",
+      "resource": "app.claimMu"
+    },
+    {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "from_trace_id": "main#trace1",
+      "from_event_id": 33,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace2",
+      "to_event_id": 44,
+      "kind": "MUTEX_EXCLUSION",
+      "resource": "app.lockA"
+    },
+    {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "from_trace_id": "main#trace1",
+      "from_event_id": 38,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace2",
+      "to_event_id": 39,
+      "kind": "MUTEX_EXCLUSION",
+      "resource": "app.lockB"
+    },
+    {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "from_trace_id": "main#trace2",
+      "from_event_id": 10,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace1",
+      "to_event_id": 10,
+      "kind": "MUTEX_EXCLUSION",
+      "resource": "app.claimMu"
+    },
+    {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "from_trace_id": "main#trace2",
+      "from_event_id": 10,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace1",
+      "to_event_id": 21,
+      "kind": "MUTEX_EXCLUSION",
+      "resource": "app.claimMu"
+    },
+    {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "from_trace_id": "main#trace2",
+      "from_event_id": 33,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace1",
+      "to_event_id": 44,
+      "kind": "MUTEX_EXCLUSION",
+      "resource": "app.lockA"
+    },
+    {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "from_trace_id": "main#trace2",
+      "from_event_id": 38,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace1",
+      "to_event_id": 39,
+      "kind": "MUTEX_EXCLUSION",
+      "resource": "app.lockB"
+    },
+    {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "from_trace_id": "main#trace2",
+      "from_event_id": 10,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace2",
+      "to_event_id": 10,
+      "kind": "MUTEX_EXCLUSION",
+      "resource": "app.claimMu"
+    },
+    {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "from_trace_id": "main#trace2",
+      "from_event_id": 33,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace2",
+      "to_event_id": 44,
+      "kind": "MUTEX_EXCLUSION",
+      "resource": "app.lockA"
+    },
+    {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "from_trace_id": "main#trace2",
+      "from_event_id": 38,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace2",
+      "to_event_id": 39,
+      "kind": "MUTEX_EXCLUSION",
+      "resource": "app.lockB"
+    },
+    {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "from_trace_id": "main#trace1",
+      "from_event_id": 11,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace1",
+      "to_event_id": 22,
+      "kind": "ATOMICITY_VIOLATION",
+      "resource": "Application.jobClaimed"
+    },
+    {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "from_trace_id": "main#trace2",
+      "from_event_id": 11,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace1",
+      "to_event_id": 22,
+      "kind": "ATOMICITY_VIOLATION",
+      "resource": "Application.jobClaimed"
+    },
+    {
+      "from_execution_id": "goroutine1",
+      "from_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "from_trace_id": "goroutine1#trace1",
+      "from_event_id": 11,
+      "to_execution_id": "main",
+      "to_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "to_trace_id": "main#trace1",
+      "to_event_id": 22,
+      "kind": "ATOMICITY_VIOLATION",
+      "resource": "Application.jobClaimed"
+    },
+    {
+      "from_execution_id": "goroutine1",
+      "from_context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "from_trace_id": "goroutine1#trace2",
+      "from_event_id": 11,
+      "to_execution_id": "main",
+      "to_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "to_trace_id": "main#trace1",
+      "to_event_id": 22,
+      "kind": "ATOMICITY_VIOLATION",
+      "resource": "Application.jobClaimed"
+    },
+    {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "from_trace_id": "main#trace1",
       "from_event_id": 1,
       "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace1",
+      "to_event_id": 1,
+      "kind": "SHARED_RESOURCE_CONFLICT",
+      "resource": "Application.counter"
+    },
+    {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "from_trace_id": "main#trace1",
+      "from_event_id": 1,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace2",
+      "to_event_id": 1,
+      "kind": "SHARED_RESOURCE_CONFLICT",
+      "resource": "Application.counter"
+    },
+    {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "from_trace_id": "main#trace2",
+      "from_event_id": 1,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace1",
+      "to_event_id": 1,
+      "kind": "SHARED_RESOURCE_CONFLICT",
+      "resource": "Application.counter"
+    },
+    {
+      "from_execution_id": "main",
+      "from_context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "from_trace_id": "main#trace2",
+      "from_event_id": 1,
+      "to_execution_id": "goroutine1",
+      "to_context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "to_trace_id": "goroutine1#trace2",
       "to_event_id": 1,
       "kind": "SHARED_RESOURCE_CONFLICT",
       "resource": "Application.counter"
@@ -875,17 +2168,23 @@
     {
       "caller": "main",
       "target": "runWorker",
-      "in_loop": false
+      "in_loop": false,
+      "call_site": 2493,
+      "arguments": [
+        "app",
+        "\"B\""
+      ]
     }
   ],
   "call_graph": [
     {
       "caller": "main",
-      "callee": "runWorker"
-    },
-    {
-      "caller": "main",
-      "callee": "runWorker"
+      "callee": "runWorker",
+      "call_site": 2555,
+      "arguments": [
+        "app",
+        "\"A\""
+      ]
     }
   ],
   "goroutine_executions": [
@@ -894,6 +2193,7 @@
       "kind": "MAIN",
       "caller": "",
       "entry": "main",
+      "context_id": "main",
       "reachable_functions": [
         "main",
         "runWorker"
@@ -904,6 +2204,12 @@
       "kind": "GOROUTINE",
       "caller": "main",
       "entry": "runWorker",
+      "arguments": [
+        "app",
+        "\"B\""
+      ],
+      "context_id": "goroutine1@2493",
+      "call_site": 2493,
       "reachable_functions": [
         "runWorker"
       ]
@@ -912,443 +2218,2732 @@
   "execution_events": [
     {
       "execution_id": "main",
+      "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "trace_id": "main#trace1",
+      "order": 0,
       "function": "runWorker",
       "event_id": 1
     },
     {
       "execution_id": "main",
+      "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "trace_id": "main#trace1",
+      "order": 1,
       "function": "runWorker",
-      "event_id": 2
+      "event_id": 2,
+      "branch_path": {
+        "912": 0
+      }
     },
     {
       "execution_id": "main",
+      "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "trace_id": "main#trace1",
+      "order": 2,
       "function": "runWorker",
-      "event_id": 3
+      "event_id": 3,
+      "branch_path": {
+        "912": 0
+      }
     },
     {
       "execution_id": "main",
+      "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "trace_id": "main#trace1",
+      "order": 3,
       "function": "runWorker",
-      "event_id": 4
+      "event_id": 4,
+      "branch_path": {
+        "912": 0
+      }
     },
     {
       "execution_id": "main",
+      "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "trace_id": "main#trace1",
+      "order": 4,
       "function": "runWorker",
-      "event_id": 5
+      "event_id": 5,
+      "branch_path": {
+        "912": 0
+      }
     },
     {
       "execution_id": "main",
-      "function": "runWorker",
-      "event_id": 6
-    },
-    {
-      "execution_id": "main",
-      "function": "runWorker",
-      "event_id": 7
-    },
-    {
-      "execution_id": "main",
-      "function": "runWorker",
-      "event_id": 8
-    },
-    {
-      "execution_id": "main",
-      "function": "runWorker",
-      "event_id": 9
-    },
-    {
-      "execution_id": "main",
+      "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "trace_id": "main#trace1",
+      "order": 5,
       "function": "runWorker",
       "event_id": 10
     },
     {
       "execution_id": "main",
+      "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "trace_id": "main#trace1",
+      "order": 6,
       "function": "runWorker",
       "event_id": 11
     },
     {
       "execution_id": "main",
+      "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "trace_id": "main#trace1",
+      "order": 7,
       "function": "runWorker",
       "event_id": 12
     },
     {
       "execution_id": "main",
+      "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "trace_id": "main#trace1",
+      "order": 8,
       "function": "runWorker",
-      "event_id": 13
+      "event_id": 13,
+      "branch_path": {
+        "1208": 0
+      }
     },
     {
       "execution_id": "main",
+      "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "trace_id": "main#trace1",
+      "order": 9,
       "function": "runWorker",
-      "event_id": 14
+      "event_id": 14,
+      "branch_path": {
+        "1208": 0
+      }
     },
     {
       "execution_id": "main",
+      "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "trace_id": "main#trace1",
+      "order": 10,
       "function": "runWorker",
-      "event_id": 15
+      "event_id": 15,
+      "branch_path": {
+        "1208": 0
+      }
     },
     {
       "execution_id": "main",
+      "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "trace_id": "main#trace1",
+      "order": 11,
       "function": "runWorker",
-      "event_id": 16
+      "event_id": 16,
+      "branch_path": {
+        "1208": 0
+      }
     },
     {
       "execution_id": "main",
+      "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "trace_id": "main#trace1",
+      "order": 12,
       "function": "runWorker",
-      "event_id": 17
+      "event_id": 21,
+      "branch_path": {
+        "1432": 0
+      }
     },
     {
       "execution_id": "main",
+      "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "trace_id": "main#trace1",
+      "order": 13,
       "function": "runWorker",
-      "event_id": 18
+      "event_id": 22,
+      "branch_path": {
+        "1432": 0
+      }
     },
     {
       "execution_id": "main",
+      "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "trace_id": "main#trace1",
+      "order": 14,
       "function": "runWorker",
-      "event_id": 19
+      "event_id": 23,
+      "branch_path": {
+        "1432": 0
+      }
     },
     {
       "execution_id": "main",
+      "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "trace_id": "main#trace1",
+      "order": 15,
       "function": "runWorker",
-      "event_id": 20
+      "event_id": 24,
+      "branch_path": {
+        "1432": 0
+      }
     },
     {
       "execution_id": "main",
+      "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "trace_id": "main#trace1",
+      "order": 16,
       "function": "runWorker",
-      "event_id": 21
+      "event_id": 25,
+      "branch_path": {
+        "1594": 0
+      }
     },
     {
       "execution_id": "main",
+      "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "trace_id": "main#trace1",
+      "order": 17,
       "function": "runWorker",
-      "event_id": 22
+      "event_id": 26,
+      "branch_path": {
+        "1594": 0
+      }
     },
     {
       "execution_id": "main",
+      "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "trace_id": "main#trace1",
+      "order": 18,
       "function": "runWorker",
-      "event_id": 23
+      "event_id": 27,
+      "branch_path": {
+        "1594": 0
+      }
     },
     {
       "execution_id": "main",
+      "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "trace_id": "main#trace1",
+      "order": 19,
       "function": "runWorker",
-      "event_id": 24
+      "event_id": 28,
+      "branch_path": {
+        "1594": 0
+      }
     },
     {
       "execution_id": "main",
+      "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "trace_id": "main#trace1",
+      "order": 20,
       "function": "runWorker",
-      "event_id": 25
+      "event_id": 33,
+      "branch_path": {
+        "1809": 0
+      }
     },
     {
       "execution_id": "main",
+      "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "trace_id": "main#trace1",
+      "order": 21,
       "function": "runWorker",
-      "event_id": 26
+      "event_id": 34,
+      "branch_path": {
+        "1809": 0
+      }
     },
     {
       "execution_id": "main",
+      "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "trace_id": "main#trace1",
+      "order": 22,
       "function": "runWorker",
-      "event_id": 27
+      "event_id": 35,
+      "branch_path": {
+        "1809": 0
+      }
     },
     {
       "execution_id": "main",
+      "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "trace_id": "main#trace1",
+      "order": 23,
       "function": "runWorker",
-      "event_id": 28
+      "event_id": 36,
+      "branch_path": {
+        "1809": 0
+      }
     },
     {
       "execution_id": "main",
+      "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "trace_id": "main#trace1",
+      "order": 24,
       "function": "runWorker",
-      "event_id": 29
+      "event_id": 37,
+      "branch_path": {
+        "1809": 0
+      }
     },
     {
       "execution_id": "main",
+      "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+      "trace_id": "main#trace1",
+      "order": 25,
       "function": "runWorker",
-      "event_id": 30
+      "event_id": 38,
+      "branch_path": {
+        "1809": 0
+      }
     },
     {
       "execution_id": "main",
+      "context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "trace_id": "main#trace2",
+      "order": 0,
       "function": "runWorker",
-      "event_id": 31
+      "event_id": 1
     },
     {
       "execution_id": "main",
+      "context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "trace_id": "main#trace2",
+      "order": 1,
       "function": "runWorker",
-      "event_id": 32
+      "event_id": 2,
+      "branch_path": {
+        "912": 0
+      }
     },
     {
       "execution_id": "main",
+      "context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "trace_id": "main#trace2",
+      "order": 2,
       "function": "runWorker",
-      "event_id": 33
+      "event_id": 3,
+      "branch_path": {
+        "912": 0
+      }
     },
     {
       "execution_id": "main",
+      "context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "trace_id": "main#trace2",
+      "order": 3,
       "function": "runWorker",
-      "event_id": 34
+      "event_id": 4,
+      "branch_path": {
+        "912": 0
+      }
     },
     {
       "execution_id": "main",
+      "context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "trace_id": "main#trace2",
+      "order": 4,
       "function": "runWorker",
-      "event_id": 35
+      "event_id": 5,
+      "branch_path": {
+        "912": 0
+      }
     },
     {
       "execution_id": "main",
+      "context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "trace_id": "main#trace2",
+      "order": 5,
       "function": "runWorker",
-      "event_id": 36
+      "event_id": 10
     },
     {
       "execution_id": "main",
+      "context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "trace_id": "main#trace2",
+      "order": 6,
       "function": "runWorker",
-      "event_id": 37
+      "event_id": 11
     },
     {
       "execution_id": "main",
+      "context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "trace_id": "main#trace2",
+      "order": 7,
       "function": "runWorker",
-      "event_id": 38
+      "event_id": 12
     },
     {
       "execution_id": "main",
+      "context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "trace_id": "main#trace2",
+      "order": 8,
       "function": "runWorker",
-      "event_id": 39
+      "event_id": 13,
+      "branch_path": {
+        "1208": 0
+      }
     },
     {
       "execution_id": "main",
+      "context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "trace_id": "main#trace2",
+      "order": 9,
       "function": "runWorker",
-      "event_id": 40
+      "event_id": 14,
+      "branch_path": {
+        "1208": 0
+      }
     },
     {
       "execution_id": "main",
+      "context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "trace_id": "main#trace2",
+      "order": 10,
       "function": "runWorker",
-      "event_id": 41
+      "event_id": 15,
+      "branch_path": {
+        "1208": 0
+      }
     },
     {
       "execution_id": "main",
+      "context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "trace_id": "main#trace2",
+      "order": 11,
       "function": "runWorker",
-      "event_id": 42
+      "event_id": 16,
+      "branch_path": {
+        "1208": 0
+      }
     },
     {
       "execution_id": "main",
+      "context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "trace_id": "main#trace2",
+      "order": 12,
       "function": "runWorker",
-      "event_id": 43
+      "event_id": 25,
+      "branch_path": {
+        "1594": 0
+      }
     },
     {
       "execution_id": "main",
+      "context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "trace_id": "main#trace2",
+      "order": 13,
       "function": "runWorker",
-      "event_id": 44
+      "event_id": 26,
+      "branch_path": {
+        "1594": 0
+      }
+    },
+    {
+      "execution_id": "main",
+      "context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "trace_id": "main#trace2",
+      "order": 14,
+      "function": "runWorker",
+      "event_id": 27,
+      "branch_path": {
+        "1594": 0
+      }
+    },
+    {
+      "execution_id": "main",
+      "context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "trace_id": "main#trace2",
+      "order": 15,
+      "function": "runWorker",
+      "event_id": 28,
+      "branch_path": {
+        "1594": 0
+      }
+    },
+    {
+      "execution_id": "main",
+      "context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "trace_id": "main#trace2",
+      "order": 16,
+      "function": "runWorker",
+      "event_id": 33,
+      "branch_path": {
+        "1809": 0
+      }
+    },
+    {
+      "execution_id": "main",
+      "context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "trace_id": "main#trace2",
+      "order": 17,
+      "function": "runWorker",
+      "event_id": 34,
+      "branch_path": {
+        "1809": 0
+      }
+    },
+    {
+      "execution_id": "main",
+      "context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "trace_id": "main#trace2",
+      "order": 18,
+      "function": "runWorker",
+      "event_id": 35,
+      "branch_path": {
+        "1809": 0
+      }
+    },
+    {
+      "execution_id": "main",
+      "context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "trace_id": "main#trace2",
+      "order": 19,
+      "function": "runWorker",
+      "event_id": 36,
+      "branch_path": {
+        "1809": 0
+      }
+    },
+    {
+      "execution_id": "main",
+      "context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "trace_id": "main#trace2",
+      "order": 20,
+      "function": "runWorker",
+      "event_id": 37,
+      "branch_path": {
+        "1809": 0
+      }
+    },
+    {
+      "execution_id": "main",
+      "context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+      "trace_id": "main#trace2",
+      "order": 21,
+      "function": "runWorker",
+      "event_id": 38,
+      "branch_path": {
+        "1809": 0
+      }
     },
     {
       "execution_id": "goroutine1",
+      "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "trace_id": "goroutine1#trace1",
+      "order": 0,
       "function": "runWorker",
       "event_id": 1
     },
     {
       "execution_id": "goroutine1",
+      "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "trace_id": "goroutine1#trace1",
+      "order": 1,
       "function": "runWorker",
-      "event_id": 2
+      "event_id": 6,
+      "branch_path": {
+        "912": 1
+      }
     },
     {
       "execution_id": "goroutine1",
+      "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "trace_id": "goroutine1#trace1",
+      "order": 2,
       "function": "runWorker",
-      "event_id": 3
+      "event_id": 7,
+      "branch_path": {
+        "912": 1
+      }
     },
     {
       "execution_id": "goroutine1",
+      "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "trace_id": "goroutine1#trace1",
+      "order": 3,
       "function": "runWorker",
-      "event_id": 4
+      "event_id": 8,
+      "branch_path": {
+        "912": 1
+      }
     },
     {
       "execution_id": "goroutine1",
+      "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "trace_id": "goroutine1#trace1",
+      "order": 4,
       "function": "runWorker",
-      "event_id": 5
+      "event_id": 9,
+      "branch_path": {
+        "912": 1
+      }
     },
     {
       "execution_id": "goroutine1",
-      "function": "runWorker",
-      "event_id": 6
-    },
-    {
-      "execution_id": "goroutine1",
-      "function": "runWorker",
-      "event_id": 7
-    },
-    {
-      "execution_id": "goroutine1",
-      "function": "runWorker",
-      "event_id": 8
-    },
-    {
-      "execution_id": "goroutine1",
-      "function": "runWorker",
-      "event_id": 9
-    },
-    {
-      "execution_id": "goroutine1",
+      "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "trace_id": "goroutine1#trace1",
+      "order": 5,
       "function": "runWorker",
       "event_id": 10
     },
     {
       "execution_id": "goroutine1",
+      "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "trace_id": "goroutine1#trace1",
+      "order": 6,
       "function": "runWorker",
       "event_id": 11
     },
     {
       "execution_id": "goroutine1",
+      "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "trace_id": "goroutine1#trace1",
+      "order": 7,
       "function": "runWorker",
       "event_id": 12
     },
     {
       "execution_id": "goroutine1",
+      "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "trace_id": "goroutine1#trace1",
+      "order": 8,
       "function": "runWorker",
-      "event_id": 13
+      "event_id": 17,
+      "branch_path": {
+        "1208": 1
+      }
     },
     {
       "execution_id": "goroutine1",
+      "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "trace_id": "goroutine1#trace1",
+      "order": 9,
       "function": "runWorker",
-      "event_id": 14
+      "event_id": 18,
+      "branch_path": {
+        "1208": 1
+      }
     },
     {
       "execution_id": "goroutine1",
+      "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "trace_id": "goroutine1#trace1",
+      "order": 10,
       "function": "runWorker",
-      "event_id": 15
+      "event_id": 19,
+      "branch_path": {
+        "1208": 1
+      }
     },
     {
       "execution_id": "goroutine1",
+      "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "trace_id": "goroutine1#trace1",
+      "order": 11,
       "function": "runWorker",
-      "event_id": 16
+      "event_id": 20,
+      "branch_path": {
+        "1208": 1
+      }
     },
     {
       "execution_id": "goroutine1",
+      "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "trace_id": "goroutine1#trace1",
+      "order": 12,
       "function": "runWorker",
-      "event_id": 17
+      "event_id": 21,
+      "branch_path": {
+        "1432": 0
+      }
     },
     {
       "execution_id": "goroutine1",
+      "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "trace_id": "goroutine1#trace1",
+      "order": 13,
       "function": "runWorker",
-      "event_id": 18
+      "event_id": 22,
+      "branch_path": {
+        "1432": 0
+      }
     },
     {
       "execution_id": "goroutine1",
+      "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "trace_id": "goroutine1#trace1",
+      "order": 14,
       "function": "runWorker",
-      "event_id": 19
+      "event_id": 23,
+      "branch_path": {
+        "1432": 0
+      }
     },
     {
       "execution_id": "goroutine1",
+      "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "trace_id": "goroutine1#trace1",
+      "order": 15,
       "function": "runWorker",
-      "event_id": 20
+      "event_id": 24,
+      "branch_path": {
+        "1432": 0
+      }
     },
     {
       "execution_id": "goroutine1",
+      "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "trace_id": "goroutine1#trace1",
+      "order": 16,
       "function": "runWorker",
-      "event_id": 21
+      "event_id": 29,
+      "branch_path": {
+        "1594": 1
+      }
     },
     {
       "execution_id": "goroutine1",
+      "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "trace_id": "goroutine1#trace1",
+      "order": 17,
       "function": "runWorker",
-      "event_id": 22
+      "event_id": 30,
+      "branch_path": {
+        "1594": 1
+      }
     },
     {
       "execution_id": "goroutine1",
+      "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "trace_id": "goroutine1#trace1",
+      "order": 18,
       "function": "runWorker",
-      "event_id": 23
+      "event_id": 31,
+      "branch_path": {
+        "1594": 1
+      }
     },
     {
       "execution_id": "goroutine1",
+      "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "trace_id": "goroutine1#trace1",
+      "order": 19,
       "function": "runWorker",
-      "event_id": 24
+      "event_id": 32,
+      "branch_path": {
+        "1594": 1
+      }
     },
     {
       "execution_id": "goroutine1",
+      "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "trace_id": "goroutine1#trace1",
+      "order": 20,
       "function": "runWorker",
-      "event_id": 25
+      "event_id": 39,
+      "branch_path": {
+        "1809": 1
+      }
     },
     {
       "execution_id": "goroutine1",
+      "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "trace_id": "goroutine1#trace1",
+      "order": 21,
       "function": "runWorker",
-      "event_id": 26
+      "event_id": 40,
+      "branch_path": {
+        "1809": 1
+      }
     },
     {
       "execution_id": "goroutine1",
+      "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "trace_id": "goroutine1#trace1",
+      "order": 22,
       "function": "runWorker",
-      "event_id": 27
+      "event_id": 41,
+      "branch_path": {
+        "1809": 1
+      }
     },
     {
       "execution_id": "goroutine1",
+      "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "trace_id": "goroutine1#trace1",
+      "order": 23,
       "function": "runWorker",
-      "event_id": 28
+      "event_id": 42,
+      "branch_path": {
+        "1809": 1
+      }
     },
     {
       "execution_id": "goroutine1",
+      "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "trace_id": "goroutine1#trace1",
+      "order": 24,
       "function": "runWorker",
-      "event_id": 29
+      "event_id": 43,
+      "branch_path": {
+        "1809": 1
+      }
     },
     {
       "execution_id": "goroutine1",
+      "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+      "trace_id": "goroutine1#trace1",
+      "order": 25,
       "function": "runWorker",
-      "event_id": 30
+      "event_id": 44,
+      "branch_path": {
+        "1809": 1
+      }
     },
     {
       "execution_id": "goroutine1",
+      "context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "trace_id": "goroutine1#trace2",
+      "order": 0,
       "function": "runWorker",
-      "event_id": 31
+      "event_id": 1
     },
     {
       "execution_id": "goroutine1",
+      "context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "trace_id": "goroutine1#trace2",
+      "order": 1,
       "function": "runWorker",
-      "event_id": 32
+      "event_id": 6,
+      "branch_path": {
+        "912": 1
+      }
     },
     {
       "execution_id": "goroutine1",
+      "context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "trace_id": "goroutine1#trace2",
+      "order": 2,
       "function": "runWorker",
-      "event_id": 33
+      "event_id": 7,
+      "branch_path": {
+        "912": 1
+      }
     },
     {
       "execution_id": "goroutine1",
+      "context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "trace_id": "goroutine1#trace2",
+      "order": 3,
       "function": "runWorker",
-      "event_id": 34
+      "event_id": 8,
+      "branch_path": {
+        "912": 1
+      }
     },
     {
       "execution_id": "goroutine1",
+      "context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "trace_id": "goroutine1#trace2",
+      "order": 4,
       "function": "runWorker",
-      "event_id": 35
+      "event_id": 9,
+      "branch_path": {
+        "912": 1
+      }
     },
     {
       "execution_id": "goroutine1",
+      "context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "trace_id": "goroutine1#trace2",
+      "order": 5,
       "function": "runWorker",
-      "event_id": 36
+      "event_id": 10
     },
     {
       "execution_id": "goroutine1",
+      "context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "trace_id": "goroutine1#trace2",
+      "order": 6,
       "function": "runWorker",
-      "event_id": 37
+      "event_id": 11
     },
     {
       "execution_id": "goroutine1",
+      "context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "trace_id": "goroutine1#trace2",
+      "order": 7,
       "function": "runWorker",
-      "event_id": 38
+      "event_id": 12
     },
     {
       "execution_id": "goroutine1",
+      "context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "trace_id": "goroutine1#trace2",
+      "order": 8,
       "function": "runWorker",
-      "event_id": 39
+      "event_id": 17,
+      "branch_path": {
+        "1208": 1
+      }
     },
     {
       "execution_id": "goroutine1",
+      "context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "trace_id": "goroutine1#trace2",
+      "order": 9,
       "function": "runWorker",
-      "event_id": 40
+      "event_id": 18,
+      "branch_path": {
+        "1208": 1
+      }
     },
     {
       "execution_id": "goroutine1",
+      "context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "trace_id": "goroutine1#trace2",
+      "order": 10,
       "function": "runWorker",
-      "event_id": 41
+      "event_id": 19,
+      "branch_path": {
+        "1208": 1
+      }
     },
     {
       "execution_id": "goroutine1",
+      "context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "trace_id": "goroutine1#trace2",
+      "order": 11,
       "function": "runWorker",
-      "event_id": 42
+      "event_id": 20,
+      "branch_path": {
+        "1208": 1
+      }
     },
     {
       "execution_id": "goroutine1",
+      "context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "trace_id": "goroutine1#trace2",
+      "order": 12,
       "function": "runWorker",
-      "event_id": 43
+      "event_id": 29,
+      "branch_path": {
+        "1594": 1
+      }
     },
     {
       "execution_id": "goroutine1",
+      "context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "trace_id": "goroutine1#trace2",
+      "order": 13,
       "function": "runWorker",
-      "event_id": 44
+      "event_id": 30,
+      "branch_path": {
+        "1594": 1
+      }
+    },
+    {
+      "execution_id": "goroutine1",
+      "context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "trace_id": "goroutine1#trace2",
+      "order": 14,
+      "function": "runWorker",
+      "event_id": 31,
+      "branch_path": {
+        "1594": 1
+      }
+    },
+    {
+      "execution_id": "goroutine1",
+      "context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "trace_id": "goroutine1#trace2",
+      "order": 15,
+      "function": "runWorker",
+      "event_id": 32,
+      "branch_path": {
+        "1594": 1
+      }
+    },
+    {
+      "execution_id": "goroutine1",
+      "context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "trace_id": "goroutine1#trace2",
+      "order": 16,
+      "function": "runWorker",
+      "event_id": 39,
+      "branch_path": {
+        "1809": 1
+      }
+    },
+    {
+      "execution_id": "goroutine1",
+      "context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "trace_id": "goroutine1#trace2",
+      "order": 17,
+      "function": "runWorker",
+      "event_id": 40,
+      "branch_path": {
+        "1809": 1
+      }
+    },
+    {
+      "execution_id": "goroutine1",
+      "context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "trace_id": "goroutine1#trace2",
+      "order": 18,
+      "function": "runWorker",
+      "event_id": 41,
+      "branch_path": {
+        "1809": 1
+      }
+    },
+    {
+      "execution_id": "goroutine1",
+      "context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "trace_id": "goroutine1#trace2",
+      "order": 19,
+      "function": "runWorker",
+      "event_id": 42,
+      "branch_path": {
+        "1809": 1
+      }
+    },
+    {
+      "execution_id": "goroutine1",
+      "context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "trace_id": "goroutine1#trace2",
+      "order": 20,
+      "function": "runWorker",
+      "event_id": 43,
+      "branch_path": {
+        "1809": 1
+      }
+    },
+    {
+      "execution_id": "goroutine1",
+      "context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+      "trace_id": "goroutine1#trace2",
+      "order": 21,
+      "function": "runWorker",
+      "event_id": 44,
+      "branch_path": {
+        "1809": 1
+      }
     }
-  ]
+  ],
+  "execution_traces": [
+    {
+      "id": "main#trace1",
+      "execution_id": "main",
+      "events": [
+        {
+          "execution_id": "main",
+          "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+          "trace_id": "main#trace1",
+          "order": 0,
+          "function": "runWorker",
+          "event_id": 1
+        },
+        {
+          "execution_id": "main",
+          "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+          "trace_id": "main#trace1",
+          "order": 1,
+          "function": "runWorker",
+          "event_id": 2,
+          "branch_path": {
+            "912": 0
+          }
+        },
+        {
+          "execution_id": "main",
+          "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+          "trace_id": "main#trace1",
+          "order": 2,
+          "function": "runWorker",
+          "event_id": 3,
+          "branch_path": {
+            "912": 0
+          }
+        },
+        {
+          "execution_id": "main",
+          "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+          "trace_id": "main#trace1",
+          "order": 3,
+          "function": "runWorker",
+          "event_id": 4,
+          "branch_path": {
+            "912": 0
+          }
+        },
+        {
+          "execution_id": "main",
+          "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+          "trace_id": "main#trace1",
+          "order": 4,
+          "function": "runWorker",
+          "event_id": 5,
+          "branch_path": {
+            "912": 0
+          }
+        },
+        {
+          "execution_id": "main",
+          "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+          "trace_id": "main#trace1",
+          "order": 5,
+          "function": "runWorker",
+          "event_id": 10
+        },
+        {
+          "execution_id": "main",
+          "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+          "trace_id": "main#trace1",
+          "order": 6,
+          "function": "runWorker",
+          "event_id": 11
+        },
+        {
+          "execution_id": "main",
+          "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+          "trace_id": "main#trace1",
+          "order": 7,
+          "function": "runWorker",
+          "event_id": 12
+        },
+        {
+          "execution_id": "main",
+          "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+          "trace_id": "main#trace1",
+          "order": 8,
+          "function": "runWorker",
+          "event_id": 13,
+          "branch_path": {
+            "1208": 0
+          }
+        },
+        {
+          "execution_id": "main",
+          "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+          "trace_id": "main#trace1",
+          "order": 9,
+          "function": "runWorker",
+          "event_id": 14,
+          "branch_path": {
+            "1208": 0
+          }
+        },
+        {
+          "execution_id": "main",
+          "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+          "trace_id": "main#trace1",
+          "order": 10,
+          "function": "runWorker",
+          "event_id": 15,
+          "branch_path": {
+            "1208": 0
+          }
+        },
+        {
+          "execution_id": "main",
+          "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+          "trace_id": "main#trace1",
+          "order": 11,
+          "function": "runWorker",
+          "event_id": 16,
+          "branch_path": {
+            "1208": 0
+          }
+        },
+        {
+          "execution_id": "main",
+          "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+          "trace_id": "main#trace1",
+          "order": 12,
+          "function": "runWorker",
+          "event_id": 21,
+          "branch_path": {
+            "1432": 0
+          }
+        },
+        {
+          "execution_id": "main",
+          "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+          "trace_id": "main#trace1",
+          "order": 13,
+          "function": "runWorker",
+          "event_id": 22,
+          "branch_path": {
+            "1432": 0
+          }
+        },
+        {
+          "execution_id": "main",
+          "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+          "trace_id": "main#trace1",
+          "order": 14,
+          "function": "runWorker",
+          "event_id": 23,
+          "branch_path": {
+            "1432": 0
+          }
+        },
+        {
+          "execution_id": "main",
+          "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+          "trace_id": "main#trace1",
+          "order": 15,
+          "function": "runWorker",
+          "event_id": 24,
+          "branch_path": {
+            "1432": 0
+          }
+        },
+        {
+          "execution_id": "main",
+          "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+          "trace_id": "main#trace1",
+          "order": 16,
+          "function": "runWorker",
+          "event_id": 25,
+          "branch_path": {
+            "1594": 0
+          }
+        },
+        {
+          "execution_id": "main",
+          "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+          "trace_id": "main#trace1",
+          "order": 17,
+          "function": "runWorker",
+          "event_id": 26,
+          "branch_path": {
+            "1594": 0
+          }
+        },
+        {
+          "execution_id": "main",
+          "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+          "trace_id": "main#trace1",
+          "order": 18,
+          "function": "runWorker",
+          "event_id": 27,
+          "branch_path": {
+            "1594": 0
+          }
+        },
+        {
+          "execution_id": "main",
+          "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+          "trace_id": "main#trace1",
+          "order": 19,
+          "function": "runWorker",
+          "event_id": 28,
+          "branch_path": {
+            "1594": 0
+          }
+        },
+        {
+          "execution_id": "main",
+          "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+          "trace_id": "main#trace1",
+          "order": 20,
+          "function": "runWorker",
+          "event_id": 33,
+          "branch_path": {
+            "1809": 0
+          }
+        },
+        {
+          "execution_id": "main",
+          "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+          "trace_id": "main#trace1",
+          "order": 21,
+          "function": "runWorker",
+          "event_id": 34,
+          "branch_path": {
+            "1809": 0
+          }
+        },
+        {
+          "execution_id": "main",
+          "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+          "trace_id": "main#trace1",
+          "order": 22,
+          "function": "runWorker",
+          "event_id": 35,
+          "branch_path": {
+            "1809": 0
+          }
+        },
+        {
+          "execution_id": "main",
+          "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+          "trace_id": "main#trace1",
+          "order": 23,
+          "function": "runWorker",
+          "event_id": 36,
+          "branch_path": {
+            "1809": 0
+          }
+        },
+        {
+          "execution_id": "main",
+          "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+          "trace_id": "main#trace1",
+          "order": 24,
+          "function": "runWorker",
+          "event_id": 37,
+          "branch_path": {
+            "1809": 0
+          }
+        },
+        {
+          "execution_id": "main",
+          "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+          "trace_id": "main#trace1",
+          "order": 25,
+          "function": "runWorker",
+          "event_id": 38,
+          "branch_path": {
+            "1809": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "main#trace2",
+      "execution_id": "main",
+      "events": [
+        {
+          "execution_id": "main",
+          "context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+          "trace_id": "main#trace2",
+          "order": 0,
+          "function": "runWorker",
+          "event_id": 1
+        },
+        {
+          "execution_id": "main",
+          "context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+          "trace_id": "main#trace2",
+          "order": 1,
+          "function": "runWorker",
+          "event_id": 2,
+          "branch_path": {
+            "912": 0
+          }
+        },
+        {
+          "execution_id": "main",
+          "context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+          "trace_id": "main#trace2",
+          "order": 2,
+          "function": "runWorker",
+          "event_id": 3,
+          "branch_path": {
+            "912": 0
+          }
+        },
+        {
+          "execution_id": "main",
+          "context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+          "trace_id": "main#trace2",
+          "order": 3,
+          "function": "runWorker",
+          "event_id": 4,
+          "branch_path": {
+            "912": 0
+          }
+        },
+        {
+          "execution_id": "main",
+          "context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+          "trace_id": "main#trace2",
+          "order": 4,
+          "function": "runWorker",
+          "event_id": 5,
+          "branch_path": {
+            "912": 0
+          }
+        },
+        {
+          "execution_id": "main",
+          "context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+          "trace_id": "main#trace2",
+          "order": 5,
+          "function": "runWorker",
+          "event_id": 10
+        },
+        {
+          "execution_id": "main",
+          "context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+          "trace_id": "main#trace2",
+          "order": 6,
+          "function": "runWorker",
+          "event_id": 11
+        },
+        {
+          "execution_id": "main",
+          "context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+          "trace_id": "main#trace2",
+          "order": 7,
+          "function": "runWorker",
+          "event_id": 12
+        },
+        {
+          "execution_id": "main",
+          "context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+          "trace_id": "main#trace2",
+          "order": 8,
+          "function": "runWorker",
+          "event_id": 13,
+          "branch_path": {
+            "1208": 0
+          }
+        },
+        {
+          "execution_id": "main",
+          "context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+          "trace_id": "main#trace2",
+          "order": 9,
+          "function": "runWorker",
+          "event_id": 14,
+          "branch_path": {
+            "1208": 0
+          }
+        },
+        {
+          "execution_id": "main",
+          "context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+          "trace_id": "main#trace2",
+          "order": 10,
+          "function": "runWorker",
+          "event_id": 15,
+          "branch_path": {
+            "1208": 0
+          }
+        },
+        {
+          "execution_id": "main",
+          "context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+          "trace_id": "main#trace2",
+          "order": 11,
+          "function": "runWorker",
+          "event_id": 16,
+          "branch_path": {
+            "1208": 0
+          }
+        },
+        {
+          "execution_id": "main",
+          "context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+          "trace_id": "main#trace2",
+          "order": 12,
+          "function": "runWorker",
+          "event_id": 25,
+          "branch_path": {
+            "1594": 0
+          }
+        },
+        {
+          "execution_id": "main",
+          "context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+          "trace_id": "main#trace2",
+          "order": 13,
+          "function": "runWorker",
+          "event_id": 26,
+          "branch_path": {
+            "1594": 0
+          }
+        },
+        {
+          "execution_id": "main",
+          "context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+          "trace_id": "main#trace2",
+          "order": 14,
+          "function": "runWorker",
+          "event_id": 27,
+          "branch_path": {
+            "1594": 0
+          }
+        },
+        {
+          "execution_id": "main",
+          "context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+          "trace_id": "main#trace2",
+          "order": 15,
+          "function": "runWorker",
+          "event_id": 28,
+          "branch_path": {
+            "1594": 0
+          }
+        },
+        {
+          "execution_id": "main",
+          "context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+          "trace_id": "main#trace2",
+          "order": 16,
+          "function": "runWorker",
+          "event_id": 33,
+          "branch_path": {
+            "1809": 0
+          }
+        },
+        {
+          "execution_id": "main",
+          "context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+          "trace_id": "main#trace2",
+          "order": 17,
+          "function": "runWorker",
+          "event_id": 34,
+          "branch_path": {
+            "1809": 0
+          }
+        },
+        {
+          "execution_id": "main",
+          "context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+          "trace_id": "main#trace2",
+          "order": 18,
+          "function": "runWorker",
+          "event_id": 35,
+          "branch_path": {
+            "1809": 0
+          }
+        },
+        {
+          "execution_id": "main",
+          "context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+          "trace_id": "main#trace2",
+          "order": 19,
+          "function": "runWorker",
+          "event_id": 36,
+          "branch_path": {
+            "1809": 0
+          }
+        },
+        {
+          "execution_id": "main",
+          "context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+          "trace_id": "main#trace2",
+          "order": 20,
+          "function": "runWorker",
+          "event_id": 37,
+          "branch_path": {
+            "1809": 0
+          }
+        },
+        {
+          "execution_id": "main",
+          "context_id": "main/2555#912=0,1208=0,1432=1,1594=0,1809=0,",
+          "trace_id": "main#trace2",
+          "order": 21,
+          "function": "runWorker",
+          "event_id": 38,
+          "branch_path": {
+            "1809": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "goroutine1#trace1",
+      "execution_id": "goroutine1",
+      "events": [
+        {
+          "execution_id": "goroutine1",
+          "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+          "trace_id": "goroutine1#trace1",
+          "order": 0,
+          "function": "runWorker",
+          "event_id": 1
+        },
+        {
+          "execution_id": "goroutine1",
+          "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+          "trace_id": "goroutine1#trace1",
+          "order": 1,
+          "function": "runWorker",
+          "event_id": 6,
+          "branch_path": {
+            "912": 1
+          }
+        },
+        {
+          "execution_id": "goroutine1",
+          "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+          "trace_id": "goroutine1#trace1",
+          "order": 2,
+          "function": "runWorker",
+          "event_id": 7,
+          "branch_path": {
+            "912": 1
+          }
+        },
+        {
+          "execution_id": "goroutine1",
+          "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+          "trace_id": "goroutine1#trace1",
+          "order": 3,
+          "function": "runWorker",
+          "event_id": 8,
+          "branch_path": {
+            "912": 1
+          }
+        },
+        {
+          "execution_id": "goroutine1",
+          "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+          "trace_id": "goroutine1#trace1",
+          "order": 4,
+          "function": "runWorker",
+          "event_id": 9,
+          "branch_path": {
+            "912": 1
+          }
+        },
+        {
+          "execution_id": "goroutine1",
+          "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+          "trace_id": "goroutine1#trace1",
+          "order": 5,
+          "function": "runWorker",
+          "event_id": 10
+        },
+        {
+          "execution_id": "goroutine1",
+          "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+          "trace_id": "goroutine1#trace1",
+          "order": 6,
+          "function": "runWorker",
+          "event_id": 11
+        },
+        {
+          "execution_id": "goroutine1",
+          "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+          "trace_id": "goroutine1#trace1",
+          "order": 7,
+          "function": "runWorker",
+          "event_id": 12
+        },
+        {
+          "execution_id": "goroutine1",
+          "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+          "trace_id": "goroutine1#trace1",
+          "order": 8,
+          "function": "runWorker",
+          "event_id": 17,
+          "branch_path": {
+            "1208": 1
+          }
+        },
+        {
+          "execution_id": "goroutine1",
+          "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+          "trace_id": "goroutine1#trace1",
+          "order": 9,
+          "function": "runWorker",
+          "event_id": 18,
+          "branch_path": {
+            "1208": 1
+          }
+        },
+        {
+          "execution_id": "goroutine1",
+          "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+          "trace_id": "goroutine1#trace1",
+          "order": 10,
+          "function": "runWorker",
+          "event_id": 19,
+          "branch_path": {
+            "1208": 1
+          }
+        },
+        {
+          "execution_id": "goroutine1",
+          "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+          "trace_id": "goroutine1#trace1",
+          "order": 11,
+          "function": "runWorker",
+          "event_id": 20,
+          "branch_path": {
+            "1208": 1
+          }
+        },
+        {
+          "execution_id": "goroutine1",
+          "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+          "trace_id": "goroutine1#trace1",
+          "order": 12,
+          "function": "runWorker",
+          "event_id": 21,
+          "branch_path": {
+            "1432": 0
+          }
+        },
+        {
+          "execution_id": "goroutine1",
+          "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+          "trace_id": "goroutine1#trace1",
+          "order": 13,
+          "function": "runWorker",
+          "event_id": 22,
+          "branch_path": {
+            "1432": 0
+          }
+        },
+        {
+          "execution_id": "goroutine1",
+          "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+          "trace_id": "goroutine1#trace1",
+          "order": 14,
+          "function": "runWorker",
+          "event_id": 23,
+          "branch_path": {
+            "1432": 0
+          }
+        },
+        {
+          "execution_id": "goroutine1",
+          "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+          "trace_id": "goroutine1#trace1",
+          "order": 15,
+          "function": "runWorker",
+          "event_id": 24,
+          "branch_path": {
+            "1432": 0
+          }
+        },
+        {
+          "execution_id": "goroutine1",
+          "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+          "trace_id": "goroutine1#trace1",
+          "order": 16,
+          "function": "runWorker",
+          "event_id": 29,
+          "branch_path": {
+            "1594": 1
+          }
+        },
+        {
+          "execution_id": "goroutine1",
+          "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+          "trace_id": "goroutine1#trace1",
+          "order": 17,
+          "function": "runWorker",
+          "event_id": 30,
+          "branch_path": {
+            "1594": 1
+          }
+        },
+        {
+          "execution_id": "goroutine1",
+          "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+          "trace_id": "goroutine1#trace1",
+          "order": 18,
+          "function": "runWorker",
+          "event_id": 31,
+          "branch_path": {
+            "1594": 1
+          }
+        },
+        {
+          "execution_id": "goroutine1",
+          "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+          "trace_id": "goroutine1#trace1",
+          "order": 19,
+          "function": "runWorker",
+          "event_id": 32,
+          "branch_path": {
+            "1594": 1
+          }
+        },
+        {
+          "execution_id": "goroutine1",
+          "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+          "trace_id": "goroutine1#trace1",
+          "order": 20,
+          "function": "runWorker",
+          "event_id": 39,
+          "branch_path": {
+            "1809": 1
+          }
+        },
+        {
+          "execution_id": "goroutine1",
+          "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+          "trace_id": "goroutine1#trace1",
+          "order": 21,
+          "function": "runWorker",
+          "event_id": 40,
+          "branch_path": {
+            "1809": 1
+          }
+        },
+        {
+          "execution_id": "goroutine1",
+          "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+          "trace_id": "goroutine1#trace1",
+          "order": 22,
+          "function": "runWorker",
+          "event_id": 41,
+          "branch_path": {
+            "1809": 1
+          }
+        },
+        {
+          "execution_id": "goroutine1",
+          "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+          "trace_id": "goroutine1#trace1",
+          "order": 23,
+          "function": "runWorker",
+          "event_id": 42,
+          "branch_path": {
+            "1809": 1
+          }
+        },
+        {
+          "execution_id": "goroutine1",
+          "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+          "trace_id": "goroutine1#trace1",
+          "order": 24,
+          "function": "runWorker",
+          "event_id": 43,
+          "branch_path": {
+            "1809": 1
+          }
+        },
+        {
+          "execution_id": "goroutine1",
+          "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+          "trace_id": "goroutine1#trace1",
+          "order": 25,
+          "function": "runWorker",
+          "event_id": 44,
+          "branch_path": {
+            "1809": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "goroutine1#trace2",
+      "execution_id": "goroutine1",
+      "events": [
+        {
+          "execution_id": "goroutine1",
+          "context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+          "trace_id": "goroutine1#trace2",
+          "order": 0,
+          "function": "runWorker",
+          "event_id": 1
+        },
+        {
+          "execution_id": "goroutine1",
+          "context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+          "trace_id": "goroutine1#trace2",
+          "order": 1,
+          "function": "runWorker",
+          "event_id": 6,
+          "branch_path": {
+            "912": 1
+          }
+        },
+        {
+          "execution_id": "goroutine1",
+          "context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+          "trace_id": "goroutine1#trace2",
+          "order": 2,
+          "function": "runWorker",
+          "event_id": 7,
+          "branch_path": {
+            "912": 1
+          }
+        },
+        {
+          "execution_id": "goroutine1",
+          "context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+          "trace_id": "goroutine1#trace2",
+          "order": 3,
+          "function": "runWorker",
+          "event_id": 8,
+          "branch_path": {
+            "912": 1
+          }
+        },
+        {
+          "execution_id": "goroutine1",
+          "context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+          "trace_id": "goroutine1#trace2",
+          "order": 4,
+          "function": "runWorker",
+          "event_id": 9,
+          "branch_path": {
+            "912": 1
+          }
+        },
+        {
+          "execution_id": "goroutine1",
+          "context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+          "trace_id": "goroutine1#trace2",
+          "order": 5,
+          "function": "runWorker",
+          "event_id": 10
+        },
+        {
+          "execution_id": "goroutine1",
+          "context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+          "trace_id": "goroutine1#trace2",
+          "order": 6,
+          "function": "runWorker",
+          "event_id": 11
+        },
+        {
+          "execution_id": "goroutine1",
+          "context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+          "trace_id": "goroutine1#trace2",
+          "order": 7,
+          "function": "runWorker",
+          "event_id": 12
+        },
+        {
+          "execution_id": "goroutine1",
+          "context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+          "trace_id": "goroutine1#trace2",
+          "order": 8,
+          "function": "runWorker",
+          "event_id": 17,
+          "branch_path": {
+            "1208": 1
+          }
+        },
+        {
+          "execution_id": "goroutine1",
+          "context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+          "trace_id": "goroutine1#trace2",
+          "order": 9,
+          "function": "runWorker",
+          "event_id": 18,
+          "branch_path": {
+            "1208": 1
+          }
+        },
+        {
+          "execution_id": "goroutine1",
+          "context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+          "trace_id": "goroutine1#trace2",
+          "order": 10,
+          "function": "runWorker",
+          "event_id": 19,
+          "branch_path": {
+            "1208": 1
+          }
+        },
+        {
+          "execution_id": "goroutine1",
+          "context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+          "trace_id": "goroutine1#trace2",
+          "order": 11,
+          "function": "runWorker",
+          "event_id": 20,
+          "branch_path": {
+            "1208": 1
+          }
+        },
+        {
+          "execution_id": "goroutine1",
+          "context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+          "trace_id": "goroutine1#trace2",
+          "order": 12,
+          "function": "runWorker",
+          "event_id": 29,
+          "branch_path": {
+            "1594": 1
+          }
+        },
+        {
+          "execution_id": "goroutine1",
+          "context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+          "trace_id": "goroutine1#trace2",
+          "order": 13,
+          "function": "runWorker",
+          "event_id": 30,
+          "branch_path": {
+            "1594": 1
+          }
+        },
+        {
+          "execution_id": "goroutine1",
+          "context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+          "trace_id": "goroutine1#trace2",
+          "order": 14,
+          "function": "runWorker",
+          "event_id": 31,
+          "branch_path": {
+            "1594": 1
+          }
+        },
+        {
+          "execution_id": "goroutine1",
+          "context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+          "trace_id": "goroutine1#trace2",
+          "order": 15,
+          "function": "runWorker",
+          "event_id": 32,
+          "branch_path": {
+            "1594": 1
+          }
+        },
+        {
+          "execution_id": "goroutine1",
+          "context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+          "trace_id": "goroutine1#trace2",
+          "order": 16,
+          "function": "runWorker",
+          "event_id": 39,
+          "branch_path": {
+            "1809": 1
+          }
+        },
+        {
+          "execution_id": "goroutine1",
+          "context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+          "trace_id": "goroutine1#trace2",
+          "order": 17,
+          "function": "runWorker",
+          "event_id": 40,
+          "branch_path": {
+            "1809": 1
+          }
+        },
+        {
+          "execution_id": "goroutine1",
+          "context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+          "trace_id": "goroutine1#trace2",
+          "order": 18,
+          "function": "runWorker",
+          "event_id": 41,
+          "branch_path": {
+            "1809": 1
+          }
+        },
+        {
+          "execution_id": "goroutine1",
+          "context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+          "trace_id": "goroutine1#trace2",
+          "order": 19,
+          "function": "runWorker",
+          "event_id": 42,
+          "branch_path": {
+            "1809": 1
+          }
+        },
+        {
+          "execution_id": "goroutine1",
+          "context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+          "trace_id": "goroutine1#trace2",
+          "order": 20,
+          "function": "runWorker",
+          "event_id": 43,
+          "branch_path": {
+            "1809": 1
+          }
+        },
+        {
+          "execution_id": "goroutine1",
+          "context_id": "goroutine1@2493#912=1,1208=1,1432=1,1594=1,1809=1,",
+          "trace_id": "goroutine1#trace2",
+          "order": 21,
+          "function": "runWorker",
+          "event_id": 44,
+          "branch_path": {
+            "1809": 1
+          }
+        }
+      ]
+    }
+  ],
+  "interleavings": {
+    "schedules_explored": 64,
+    "limit": 64,
+    "truncated": true,
+    "counterexamples": [
+      {
+        "kind": "ATOMICITY_VIOLATION",
+        "resource": "Application.jobClaimed",
+        "from_event_id": 11,
+        "to_event_id": 22,
+        "events": [
+          {
+            "execution_id": "main",
+            "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+            "trace_id": "main#trace1",
+            "order": 6,
+            "function": "runWorker",
+            "event_id": 11
+          },
+          {
+            "execution_id": "main",
+            "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+            "trace_id": "main#trace1",
+            "order": 7,
+            "function": "runWorker",
+            "event_id": 12
+          },
+          {
+            "execution_id": "main",
+            "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+            "trace_id": "main#trace1",
+            "order": 8,
+            "function": "runWorker",
+            "event_id": 13,
+            "branch_path": {
+              "1208": 0
+            }
+          },
+          {
+            "execution_id": "goroutine1",
+            "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+            "trace_id": "goroutine1#trace1",
+            "order": 10,
+            "function": "runWorker",
+            "event_id": 19,
+            "branch_path": {
+              "1208": 1
+            }
+          },
+          {
+            "execution_id": "goroutine1",
+            "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+            "trace_id": "goroutine1#trace1",
+            "order": 11,
+            "function": "runWorker",
+            "event_id": 20,
+            "branch_path": {
+              "1208": 1
+            }
+          },
+          {
+            "execution_id": "goroutine1",
+            "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+            "trace_id": "goroutine1#trace1",
+            "order": 12,
+            "function": "runWorker",
+            "event_id": 21,
+            "branch_path": {
+              "1432": 0
+            }
+          },
+          {
+            "execution_id": "goroutine1",
+            "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+            "trace_id": "goroutine1#trace1",
+            "order": 13,
+            "function": "runWorker",
+            "event_id": 22,
+            "branch_path": {
+              "1432": 0
+            }
+          }
+        ]
+      },
+      {
+        "kind": "DATA_RACE",
+        "resource": "Application.counter",
+        "from_event_id": 1,
+        "to_event_id": 1,
+        "events": [
+          {
+            "execution_id": "goroutine1",
+            "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+            "trace_id": "goroutine1#trace1",
+            "order": 0,
+            "function": "runWorker",
+            "event_id": 1
+          },
+          {
+            "execution_id": "goroutine1",
+            "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+            "trace_id": "goroutine1#trace1",
+            "order": 1,
+            "function": "runWorker",
+            "event_id": 6,
+            "branch_path": {
+              "912": 1
+            }
+          },
+          {
+            "execution_id": "goroutine1",
+            "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+            "trace_id": "goroutine1#trace1",
+            "order": 2,
+            "function": "runWorker",
+            "event_id": 7,
+            "branch_path": {
+              "912": 1
+            }
+          },
+          {
+            "execution_id": "main",
+            "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+            "trace_id": "main#trace1",
+            "order": 0,
+            "function": "runWorker",
+            "event_id": 1
+          }
+        ]
+      },
+      {
+        "kind": "DEADLOCK",
+        "events": [
+          {
+            "execution_id": "goroutine1",
+            "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+            "trace_id": "goroutine1#trace1",
+            "order": 0,
+            "function": "runWorker",
+            "event_id": 1
+          },
+          {
+            "execution_id": "goroutine1",
+            "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+            "trace_id": "goroutine1#trace1",
+            "order": 1,
+            "function": "runWorker",
+            "event_id": 6,
+            "branch_path": {
+              "912": 1
+            }
+          },
+          {
+            "execution_id": "goroutine1",
+            "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+            "trace_id": "goroutine1#trace1",
+            "order": 2,
+            "function": "runWorker",
+            "event_id": 7,
+            "branch_path": {
+              "912": 1
+            }
+          },
+          {
+            "execution_id": "main",
+            "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+            "trace_id": "main#trace1",
+            "order": 0,
+            "function": "runWorker",
+            "event_id": 1
+          },
+          {
+            "execution_id": "main",
+            "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+            "trace_id": "main#trace1",
+            "order": 1,
+            "function": "runWorker",
+            "event_id": 2,
+            "branch_path": {
+              "912": 0
+            }
+          },
+          {
+            "execution_id": "goroutine1",
+            "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+            "trace_id": "goroutine1#trace1",
+            "order": 3,
+            "function": "runWorker",
+            "event_id": 8,
+            "branch_path": {
+              "912": 1
+            }
+          },
+          {
+            "execution_id": "goroutine1",
+            "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+            "trace_id": "goroutine1#trace1",
+            "order": 4,
+            "function": "runWorker",
+            "event_id": 9,
+            "branch_path": {
+              "912": 1
+            }
+          },
+          {
+            "execution_id": "goroutine1",
+            "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+            "trace_id": "goroutine1#trace1",
+            "order": 5,
+            "function": "runWorker",
+            "event_id": 10
+          },
+          {
+            "execution_id": "goroutine1",
+            "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+            "trace_id": "goroutine1#trace1",
+            "order": 6,
+            "function": "runWorker",
+            "event_id": 11
+          },
+          {
+            "execution_id": "goroutine1",
+            "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+            "trace_id": "goroutine1#trace1",
+            "order": 7,
+            "function": "runWorker",
+            "event_id": 12
+          },
+          {
+            "execution_id": "goroutine1",
+            "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+            "trace_id": "goroutine1#trace1",
+            "order": 8,
+            "function": "runWorker",
+            "event_id": 17,
+            "branch_path": {
+              "1208": 1
+            }
+          },
+          {
+            "execution_id": "goroutine1",
+            "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+            "trace_id": "goroutine1#trace1",
+            "order": 9,
+            "function": "runWorker",
+            "event_id": 18,
+            "branch_path": {
+              "1208": 1
+            }
+          },
+          {
+            "execution_id": "main",
+            "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+            "trace_id": "main#trace1",
+            "order": 2,
+            "function": "runWorker",
+            "event_id": 3,
+            "branch_path": {
+              "912": 0
+            }
+          },
+          {
+            "execution_id": "main",
+            "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+            "trace_id": "main#trace1",
+            "order": 3,
+            "function": "runWorker",
+            "event_id": 4,
+            "branch_path": {
+              "912": 0
+            }
+          },
+          {
+            "execution_id": "main",
+            "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+            "trace_id": "main#trace1",
+            "order": 4,
+            "function": "runWorker",
+            "event_id": 5,
+            "branch_path": {
+              "912": 0
+            }
+          },
+          {
+            "execution_id": "main",
+            "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+            "trace_id": "main#trace1",
+            "order": 5,
+            "function": "runWorker",
+            "event_id": 10
+          },
+          {
+            "execution_id": "main",
+            "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+            "trace_id": "main#trace1",
+            "order": 6,
+            "function": "runWorker",
+            "event_id": 11
+          },
+          {
+            "execution_id": "main",
+            "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+            "trace_id": "main#trace1",
+            "order": 7,
+            "function": "runWorker",
+            "event_id": 12
+          },
+          {
+            "execution_id": "main",
+            "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+            "trace_id": "main#trace1",
+            "order": 8,
+            "function": "runWorker",
+            "event_id": 13,
+            "branch_path": {
+              "1208": 0
+            }
+          },
+          {
+            "execution_id": "goroutine1",
+            "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+            "trace_id": "goroutine1#trace1",
+            "order": 10,
+            "function": "runWorker",
+            "event_id": 19,
+            "branch_path": {
+              "1208": 1
+            }
+          },
+          {
+            "execution_id": "goroutine1",
+            "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+            "trace_id": "goroutine1#trace1",
+            "order": 11,
+            "function": "runWorker",
+            "event_id": 20,
+            "branch_path": {
+              "1208": 1
+            }
+          },
+          {
+            "execution_id": "goroutine1",
+            "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+            "trace_id": "goroutine1#trace1",
+            "order": 12,
+            "function": "runWorker",
+            "event_id": 21,
+            "branch_path": {
+              "1432": 0
+            }
+          },
+          {
+            "execution_id": "goroutine1",
+            "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+            "trace_id": "goroutine1#trace1",
+            "order": 13,
+            "function": "runWorker",
+            "event_id": 22,
+            "branch_path": {
+              "1432": 0
+            }
+          },
+          {
+            "execution_id": "goroutine1",
+            "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+            "trace_id": "goroutine1#trace1",
+            "order": 14,
+            "function": "runWorker",
+            "event_id": 23,
+            "branch_path": {
+              "1432": 0
+            }
+          },
+          {
+            "execution_id": "goroutine1",
+            "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+            "trace_id": "goroutine1#trace1",
+            "order": 15,
+            "function": "runWorker",
+            "event_id": 24,
+            "branch_path": {
+              "1432": 0
+            }
+          },
+          {
+            "execution_id": "goroutine1",
+            "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+            "trace_id": "goroutine1#trace1",
+            "order": 16,
+            "function": "runWorker",
+            "event_id": 29,
+            "branch_path": {
+              "1594": 1
+            }
+          },
+          {
+            "execution_id": "goroutine1",
+            "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+            "trace_id": "goroutine1#trace1",
+            "order": 17,
+            "function": "runWorker",
+            "event_id": 30,
+            "branch_path": {
+              "1594": 1
+            }
+          },
+          {
+            "execution_id": "main",
+            "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+            "trace_id": "main#trace1",
+            "order": 9,
+            "function": "runWorker",
+            "event_id": 14,
+            "branch_path": {
+              "1208": 0
+            }
+          },
+          {
+            "execution_id": "main",
+            "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+            "trace_id": "main#trace1",
+            "order": 10,
+            "function": "runWorker",
+            "event_id": 15,
+            "branch_path": {
+              "1208": 0
+            }
+          },
+          {
+            "execution_id": "main",
+            "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+            "trace_id": "main#trace1",
+            "order": 11,
+            "function": "runWorker",
+            "event_id": 16,
+            "branch_path": {
+              "1208": 0
+            }
+          },
+          {
+            "execution_id": "main",
+            "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+            "trace_id": "main#trace1",
+            "order": 12,
+            "function": "runWorker",
+            "event_id": 21,
+            "branch_path": {
+              "1432": 0
+            }
+          },
+          {
+            "execution_id": "main",
+            "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+            "trace_id": "main#trace1",
+            "order": 13,
+            "function": "runWorker",
+            "event_id": 22,
+            "branch_path": {
+              "1432": 0
+            }
+          },
+          {
+            "execution_id": "main",
+            "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+            "trace_id": "main#trace1",
+            "order": 14,
+            "function": "runWorker",
+            "event_id": 23,
+            "branch_path": {
+              "1432": 0
+            }
+          },
+          {
+            "execution_id": "main",
+            "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+            "trace_id": "main#trace1",
+            "order": 15,
+            "function": "runWorker",
+            "event_id": 24,
+            "branch_path": {
+              "1432": 0
+            }
+          },
+          {
+            "execution_id": "main",
+            "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+            "trace_id": "main#trace1",
+            "order": 16,
+            "function": "runWorker",
+            "event_id": 25,
+            "branch_path": {
+              "1594": 0
+            }
+          },
+          {
+            "execution_id": "goroutine1",
+            "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+            "trace_id": "goroutine1#trace1",
+            "order": 18,
+            "function": "runWorker",
+            "event_id": 31,
+            "branch_path": {
+              "1594": 1
+            }
+          },
+          {
+            "execution_id": "goroutine1",
+            "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+            "trace_id": "goroutine1#trace1",
+            "order": 19,
+            "function": "runWorker",
+            "event_id": 32,
+            "branch_path": {
+              "1594": 1
+            }
+          },
+          {
+            "execution_id": "goroutine1",
+            "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+            "trace_id": "goroutine1#trace1",
+            "order": 20,
+            "function": "runWorker",
+            "event_id": 39,
+            "branch_path": {
+              "1809": 1
+            }
+          },
+          {
+            "execution_id": "goroutine1",
+            "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+            "trace_id": "goroutine1#trace1",
+            "order": 21,
+            "function": "runWorker",
+            "event_id": 40,
+            "branch_path": {
+              "1809": 1
+            }
+          },
+          {
+            "execution_id": "goroutine1",
+            "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+            "trace_id": "goroutine1#trace1",
+            "order": 22,
+            "function": "runWorker",
+            "event_id": 41,
+            "branch_path": {
+              "1809": 1
+            }
+          },
+          {
+            "execution_id": "main",
+            "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+            "trace_id": "main#trace1",
+            "order": 17,
+            "function": "runWorker",
+            "event_id": 26,
+            "branch_path": {
+              "1594": 0
+            }
+          },
+          {
+            "execution_id": "main",
+            "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+            "trace_id": "main#trace1",
+            "order": 18,
+            "function": "runWorker",
+            "event_id": 27,
+            "branch_path": {
+              "1594": 0
+            }
+          },
+          {
+            "execution_id": "main",
+            "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+            "trace_id": "main#trace1",
+            "order": 19,
+            "function": "runWorker",
+            "event_id": 28,
+            "branch_path": {
+              "1594": 0
+            }
+          },
+          {
+            "execution_id": "main",
+            "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+            "trace_id": "main#trace1",
+            "order": 20,
+            "function": "runWorker",
+            "event_id": 33,
+            "branch_path": {
+              "1809": 0
+            }
+          },
+          {
+            "execution_id": "main",
+            "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+            "trace_id": "main#trace1",
+            "order": 21,
+            "function": "runWorker",
+            "event_id": 34,
+            "branch_path": {
+              "1809": 0
+            }
+          },
+          {
+            "execution_id": "goroutine1",
+            "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+            "trace_id": "goroutine1#trace1",
+            "order": 23,
+            "function": "runWorker",
+            "event_id": 42,
+            "branch_path": {
+              "1809": 1
+            }
+          },
+          {
+            "execution_id": "goroutine1",
+            "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+            "trace_id": "goroutine1#trace1",
+            "order": 24,
+            "function": "runWorker",
+            "event_id": 43,
+            "branch_path": {
+              "1809": 1
+            }
+          },
+          {
+            "execution_id": "main",
+            "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+            "trace_id": "main#trace1",
+            "order": 22,
+            "function": "runWorker",
+            "event_id": 35,
+            "branch_path": {
+              "1809": 0
+            }
+          },
+          {
+            "execution_id": "main",
+            "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+            "trace_id": "main#trace1",
+            "order": 23,
+            "function": "runWorker",
+            "event_id": 36,
+            "branch_path": {
+              "1809": 0
+            }
+          },
+          {
+            "execution_id": "main",
+            "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+            "trace_id": "main#trace1",
+            "order": 24,
+            "function": "runWorker",
+            "event_id": 37,
+            "branch_path": {
+              "1809": 0
+            }
+          }
+        ],
+        "blocked_events": [
+          {
+            "execution_id": "goroutine1",
+            "context_id": "goroutine1@2493#912=1,1208=1,1432=0,1594=1,1809=1,",
+            "trace_id": "goroutine1#trace1",
+            "order": 25,
+            "function": "runWorker",
+            "event_id": 44,
+            "branch_path": {
+              "1809": 1
+            }
+          },
+          {
+            "execution_id": "main",
+            "context_id": "main/2555#912=0,1208=0,1432=0,1594=0,1809=0,",
+            "trace_id": "main#trace1",
+            "order": 25,
+            "function": "runWorker",
+            "event_id": 38,
+            "branch_path": {
+              "1809": 0
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

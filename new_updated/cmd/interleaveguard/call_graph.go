@@ -3,61 +3,164 @@ package main
 import (
 	"fmt"
 	"go/ast"
+	"go/token"
 	"go/types"
 )
 
 // Extract direct calls between functions declared in the analyzed file.
 func buildGoroutineExecutions(program *ProgramModel) []GoroutineExecution {
 	var executions []GoroutineExecution
+	functions := make(map[string]bool)
+	called := make(map[string]bool)
+	launched := make(map[string]bool)
+	for _, function := range program.Functions {
+		functions[function.Name] = true
+	}
+	for _, functionName := range program.FunctionNames {
+		functions[functionName] = true
+	}
+	for _, edge := range program.CallGraph {
+		called[edge.Callee] = true
+	}
+	for _, launch := range program.GoroutineLaunches {
+		launched[launch.Target] = true
+	}
 
-	// Represent the main goroutine.
-	executions = append(executions, GoroutineExecution{
-		ID:                 "main",
-		Kind:               "MAIN",
-		Entry:              "main",
-		ReachableFunctions: reachableFunctions("main", program.CallGraph),
-	})
+	// Analyze main when present. For package-style inputs, also analyze
+	// top-level entry functions that can be called directly by their users.
+	if functions["main"] {
+		executions = append(executions, GoroutineExecution{
+			ID:                 "main",
+			Kind:               "MAIN",
+			Entry:              "main",
+			ContextID:          "main",
+			ReachableFunctions: reachableFunctions("main", program.CallGraph),
+		})
+	}
+	functionNames := append([]string(nil), program.FunctionNames...)
+	if len(functionNames) == 0 {
+		for _, function := range program.Functions {
+			functionNames = append(functionNames, function.Name)
+		}
+	}
+	for _, functionName := range functionNames {
+		if functionName == "main" || called[functionName] || launched[functionName] {
+			continue
+		}
+		executions = append(executions, GoroutineExecution{
+			ID:                 "entry_" + functionName,
+			Kind:               "ENTRY",
+			Entry:              functionName,
+			ContextID:          "entry_" + functionName,
+			ReachableFunctions: reachableFunctions(functionName, program.CallGraph),
+		})
+		if !functions["main"] {
+			// Package APIs can be called concurrently by their users. A second
+			// entry instance lets dependency analysis compare those invocations.
+			executions = append(executions, GoroutineExecution{
+				ID:                 "entry_" + functionName + "_concurrent",
+				Kind:               "ENTRY",
+				Entry:              functionName,
+				ContextID:          "entry_" + functionName + "_concurrent",
+				ReachableFunctions: reachableFunctions(functionName, program.CallGraph),
+			})
+		}
+	}
+	if len(executions) == 0 && len(program.Functions) > 0 {
+		function := program.Functions[0]
+		executions = append(executions, GoroutineExecution{
+			ID:                 "entry_" + function.Name,
+			Kind:               "ENTRY",
+			Entry:              function.Name,
+			ContextID:          "entry_" + function.Name,
+			ReachableFunctions: reachableFunctions(function.Name, program.CallGraph),
+		})
+	}
 
 	// Represent each explicitly launched goroutine separately.
 	for i, launch := range program.GoroutineLaunches {
-		executions = append(executions, GoroutineExecution{
-			ID:                 fmt.Sprintf("goroutine%d", i+1),
-			Kind:               "GOROUTINE",
-			Caller:             launch.Caller,
-			Entry:              launch.Target,
-			ReachableFunctions: reachableFunctions(launch.Target, program.CallGraph),
-		})
+		instances := 1
+		if launch.InLoop {
+			// Two instances are enough to expose cross-iteration conflicts.
+			instances = 2
+		}
+		for instance := 0; instance < instances; instance++ {
+			id := fmt.Sprintf("goroutine%d", i+1)
+			contextID := fmt.Sprintf("goroutine%d@%d", i+1, launch.CallSite)
+			if instance > 0 {
+				id += fmt.Sprintf("_iteration%d", instance+1)
+				contextID += fmt.Sprintf("_iteration%d", instance+1)
+			}
+			executions = append(executions, GoroutineExecution{
+				ID:                 id,
+				Kind:               "GOROUTINE",
+				Caller:             launch.Caller,
+				Entry:              launch.Target,
+				Arguments:          launch.Arguments,
+				ContextID:          contextID,
+				CallSite:           launch.CallSite,
+				argumentExprs:      launch.argumentExprs,
+				ReachableFunctions: reachableFunctions(launch.Target, program.CallGraph),
+			})
+		}
 	}
 
 	return executions
 }
 func buildExecutionEvents(program *ProgramModel) []ExecutionEvent {
 	var result []ExecutionEvent
+	var executionTraces []ExecutionTrace
+	truncated := false
+	functionByName := make(map[string]FunctionModel)
+	edgesByCaller := make(map[string][]CallEdge)
+	for _, function := range program.Functions {
+		functionByName[function.Name] = function
+	}
+	for _, edge := range program.CallGraph {
+		edgesByCaller[edge.Caller] = append(edgesByCaller[edge.Caller], edge)
+	}
 
 	for _, execution := range program.GoroutineExecutions {
-		for _, functionName := range execution.ReachableFunctions {
-			for _, function := range program.Functions {
-				if function.Name != functionName {
-					continue
-				}
-
-				for _, event := range function.Events {
-					result = append(result, ExecutionEvent{
-						ExecutionID: execution.ID,
-						Function:    function.Name,
-						EventID:     event.ID,
-					})
-				}
+		entry, exists := functionByName[execution.Entry]
+		if !exists {
+			continue
+		}
+		environment := bindArguments(entry.Parameters, execution.argumentExprs, nil)
+		traces := executionTracesForContext(
+			execution.ID,
+			execution.ContextID,
+			execution.Entry,
+			environment,
+			functionByName,
+			edgesByCaller,
+			make(map[string]bool),
+			0,
+			&truncated,
+		)
+		for traceIndex, events := range traces {
+			traceID := fmt.Sprintf("%s#trace%d", execution.ID, traceIndex+1)
+			for eventIndex := range events {
+				events[eventIndex].TraceID = traceID
+				events[eventIndex].Order = eventIndex
 			}
+			executionTraces = append(executionTraces, ExecutionTrace{
+				ID:          traceID,
+				ExecutionID: execution.ID,
+				Events:      events,
+			})
+			result = append(result, events...)
 		}
 	}
 
+	program.ExecutionTraces = executionTraces
+	program.PathAnalysisTruncated = truncated
 	return result
 }
 func extractCallGraph(
 	file *ast.File,
 	info *types.Info,
 	anonymousGoroutines map[string]*ast.FuncLit,
+	fset *token.FileSet,
 ) []CallEdge {
 
 	// Map declared functions and methods to their names.
@@ -82,6 +185,12 @@ func extractCallGraph(
 	// Find calls made inside a function body.
 	inspectCalls := func(caller string, body *ast.BlockStmt) {
 		ast.Inspect(body, func(n ast.Node) bool {
+			// A go statement starts a different execution context; its target
+			// is represented by GoroutineLaunch, not by a synchronous call edge.
+			if _, ok := n.(*ast.GoStmt); ok {
+				return false
+			}
+
 			// Anonymous goroutines are analyzed separately.
 			if _, ok := n.(*ast.FuncLit); ok {
 				return false
@@ -112,8 +221,12 @@ func extractCallGraph(
 			}
 
 			callGraph = append(callGraph, CallEdge{
-				Caller: caller,
-				Callee: callee,
+				Caller:           caller,
+				Callee:           callee,
+				CallSite:         int(call.Pos()),
+				Arguments:        expressionTexts(fset, call.Args),
+				argumentExprs:    append([]ast.Expr(nil), call.Args...),
+				branchConditions: branchConditionsAt(call.Pos(), body),
 			})
 
 			return true
@@ -198,6 +311,17 @@ func buildConcurrentFunctionPairs(
 ) map[string]map[string]bool {
 
 	pairs := make(map[string]map[string]bool)
+	entryCounts := make(map[string]int)
+	for _, execution := range program.GoroutineExecutions {
+		if execution.Kind == "ENTRY" {
+			entryCounts[execution.Entry]++
+		}
+	}
+	for entry, count := range entryCounts {
+		if count > 1 {
+			addConcurrentPair(pairs, entry, entry)
+		}
+	}
 
 	// Store the reachable functions for each goroutine launch,
 	// grouped by the function that launches them.

@@ -3,6 +3,7 @@ package main
 import (
 	"go/token"
 	"sort"
+	"strings"
 
 	"golang.org/x/tools/go/cfg"
 )
@@ -99,72 +100,37 @@ func channelSynchronizes(
 
 // Check whether one event occurrence happens before another.
 func eventsOrderedBefore(
-	fromExecutionID string,
-	fromID int,
-	toExecutionID string,
-	toID int,
+	from ExecutionEvent,
+	to ExecutionEvent,
 	dependencies []Dependency,
-	executionEvents []ExecutionEvent,
 ) bool {
 	type eventOccurrence struct {
 		ExecutionID string
+		ContextID   string
+		TraceID     string
 		EventID     int
 	}
 
-	from := eventOccurrence{fromExecutionID, fromID}
-	target := eventOccurrence{toExecutionID, toID}
+	fromNode := eventOccurrence{from.ExecutionID, from.ContextID, from.TraceID, from.EventID}
+	target := eventOccurrence{to.ExecutionID, to.ContextID, to.TraceID, to.EventID}
 
-	if from == target {
+	if fromNode == target {
 		return false
 	}
 
 	graph := make(map[eventOccurrence][]eventOccurrence)
 
-	// Record which static events occur in each execution.
-	eventsByExecution := make(map[string]map[int]bool)
-
-	for _, occurrence := range executionEvents {
-		if eventsByExecution[occurrence.ExecutionID] == nil {
-			eventsByExecution[occurrence.ExecutionID] = make(map[int]bool)
-		}
-		eventsByExecution[occurrence.ExecutionID][occurrence.EventID] = true
-	}
-
 	for _, dependency := range dependencies {
 		switch dependency.Kind {
-		case "PROGRAM_ORDER":
-			// Program order applies separately within each execution.
-			for executionID, eventIDs := range eventsByExecution {
-				if eventIDs[dependency.FromEventID] &&
-					eventIDs[dependency.ToEventID] {
-					fromNode := eventOccurrence{
-						ExecutionID: executionID,
-						EventID:     dependency.FromEventID,
-					}
-					toNode := eventOccurrence{
-						ExecutionID: executionID,
-						EventID:     dependency.ToEventID,
-					}
-					graph[fromNode] = append(graph[fromNode], toNode)
-				}
-			}
-
-		case "CHANNEL_SYNCHRONIZATION":
-			// Channel synchronization can connect different executions.
-			fromNode := eventOccurrence{
-				ExecutionID: dependency.FromExecutionID,
-				EventID:     dependency.FromEventID,
-			}
-			toNode := eventOccurrence{
-				ExecutionID: dependency.ToExecutionID,
-				EventID:     dependency.ToEventID,
-			}
+		case "PROGRAM_ORDER", "CHANNEL_SYNCHRONIZATION", "WAITGROUP_SYNCHRONIZATION":
+			fromNode := eventOccurrence{dependency.FromExecutionID, dependency.FromContextID, dependency.FromTraceID, dependency.FromEventID}
+			toNode := eventOccurrence{dependency.ToExecutionID, dependency.ToContextID, dependency.ToTraceID, dependency.ToEventID}
 			graph[fromNode] = append(graph[fromNode], toNode)
 		}
 	}
 
 	visited := make(map[eventOccurrence]bool)
-	stack := []eventOccurrence{from}
+	stack := []eventOccurrence{fromNode}
 
 	for len(stack) > 0 {
 		current := stack[len(stack)-1]
@@ -291,218 +257,336 @@ func buildProgramOrderDependencies(function FunctionModel) []Dependency {
 // Analyze dependencies between operations.
 func analyzeDependencies(program *ProgramModel) {
 	var dependencies []Dependency
-
-	// Compare events within each function.
-	// Source order establishes program-order relationships.
-	// Generate program-order dependencies using control flow.
-	for _, function := range program.Functions {
-		dependencies = append(
-			dependencies,
-			buildProgramOrderDependencies(function)...,
-		)
+	seen := make(map[Dependency]bool)
+	addDependency := func(dependency Dependency) {
+		if seen[dependency] {
+			return
+		}
+		seen[dependency] = true
+		dependencies = append(dependencies, dependency)
 	}
 
-	// Identify function pairs that may execute concurrently,
-	// including functions indirectly reachable from goroutine targets.
-	concurrentPairs := buildConcurrentFunctionPairs(program)
-	// Detect check-then-act atomicity violations.
+	eventMap := make(map[int]Event)
 	for _, function := range program.Functions {
-
-		// The function must be capable of executing concurrently with itself.
-		if !concurrentPairs[function.Name][function.Name] {
-			continue
+		for _, event := range function.Events {
+			eventMap[event.ID] = event
 		}
+	}
 
-		for _, readEvent := range function.Events {
+	// Each feasible execution trace already contains events in source and
+	// call order. Adjacent edges keep these constraints path-specific.
+	for _, trace := range program.ExecutionTraces {
+		for index := 0; index+1 < len(trace.Events); index++ {
+			from := trace.Events[index]
+			to := trace.Events[index+1]
+			addDependency(Dependency{
+				FromExecutionID: from.ExecutionID,
+				FromContextID:   from.ContextID,
+				FromTraceID:     from.TraceID,
+				FromEventID:     from.EventID,
+				ToExecutionID:   to.ExecutionID,
+				ToContextID:     to.ContextID,
+				ToTraceID:       to.TraceID,
+				ToEventID:       to.EventID,
+				Kind:            "PROGRAM_ORDER",
+			})
+		}
+	}
 
-			if readEvent.Kind != "READ" ||
-				readEvent.Resource == "" ||
-				readEvent.ProtectedBy == "" {
+	// Channel matches are treated as definite only when a pair of feasible
+	// traces contains exactly one matching communication for that resource.
+	for firstTraceIndex, firstTrace := range program.ExecutionTraces {
+		for secondTraceIndex := firstTraceIndex + 1; secondTraceIndex < len(program.ExecutionTraces); secondTraceIndex++ {
+			secondTrace := program.ExecutionTraces[secondTraceIndex]
+			if firstTrace.ExecutionID == secondTrace.ExecutionID {
 				continue
 			}
 
-			for _, writeEvent := range function.Events {
-
-				if !isWriteOperation(writeEvent.Kind) ||
-					writeEvent.Resource != readEvent.Resource ||
-					writeEvent.ProtectedBy != readEvent.ProtectedBy ||
-					writeEvent.Line <= readEvent.Line {
+			type channelPair struct {
+				from, to ExecutionEvent
+				resource string
+			}
+			candidates := make(map[string][]channelPair)
+			for _, first := range firstTrace.Events {
+				for _, second := range secondTrace.Events {
+					firstEvent, secondEvent := eventMap[first.EventID], eventMap[second.EventID]
+					if channelSynchronizes(firstEvent, secondEvent) {
+						candidates[firstEvent.Resource] = append(candidates[firstEvent.Resource], channelPair{first, second, firstEvent.Resource})
+					} else if channelSynchronizes(secondEvent, firstEvent) {
+						candidates[secondEvent.Resource] = append(candidates[secondEvent.Resource], channelPair{second, first, secondEvent.Resource})
+					}
+				}
+			}
+			for resource, pairs := range candidates {
+				if len(pairs) != 1 {
 					continue
 				}
+				pair := pairs[0]
+				addDependency(Dependency{
+					FromExecutionID: pair.from.ExecutionID,
+					FromContextID:   pair.from.ContextID,
+					FromTraceID:     pair.from.TraceID,
+					FromEventID:     pair.from.EventID,
+					ToExecutionID:   pair.to.ExecutionID,
+					ToContextID:     pair.to.ContextID,
+					ToTraceID:       pair.to.TraceID,
+					ToEventID:       pair.to.EventID,
+					Kind:            "CHANNEL_SYNCHRONIZATION",
+					Resource:        resource,
+				})
+			}
+		}
+	}
 
-				readSection := findCriticalSection(
-					readEvent,
-					function.CriticalSections,
-				)
+	// WaitGroup.Done happens before the Wait call returns. The extractor places
+	// WAITGROUP_Wait at its return point, so these are directional constraints.
+	// Require a positive Add in the caller before the goroutine launch; an Add
+	// performed later inside the goroutine does not make the earlier Wait safe.
+	launchByExecution := make(map[string]GoroutineExecution)
+	for _, execution := range program.GoroutineExecutions {
+		if execution.Kind == "GOROUTINE" {
+			launchByExecution[execution.ID] = execution
+		}
+	}
+	for _, doneTrace := range program.ExecutionTraces {
+		for _, waitTrace := range program.ExecutionTraces {
+			if doneTrace.ExecutionID == waitTrace.ExecutionID {
+				continue
+			}
+			for _, doneOccurrence := range doneTrace.Events {
+				doneEvent := eventMap[doneOccurrence.EventID]
+				if doneEvent.Kind != "WAITGROUP_Done" {
+					continue
+				}
+				launch, hasLaunch := launchByExecution[doneOccurrence.ExecutionID]
+				if !hasLaunch {
+					continue
+				}
+				for _, waitOccurrence := range waitTrace.Events {
+					waitEvent := eventMap[waitOccurrence.EventID]
+					if waitEvent.Kind != "WAITGROUP_Wait" || doneEvent.Resource != waitEvent.Resource {
+						continue
+					}
+					if !waitGroupAddPrecedesLaunch(launch, waitOccurrence, program.ExecutionTraces, eventMap, doneEvent.Resource) {
+						continue
+					}
+					addDependency(Dependency{
+						FromExecutionID: doneOccurrence.ExecutionID,
+						FromContextID:   doneOccurrence.ContextID,
+						FromTraceID:     doneOccurrence.TraceID,
+						FromEventID:     doneOccurrence.EventID,
+						ToExecutionID:   waitOccurrence.ExecutionID,
+						ToContextID:     waitOccurrence.ContextID,
+						ToTraceID:       waitOccurrence.TraceID,
+						ToEventID:       waitOccurrence.EventID,
+						Kind:            "WAITGROUP_SYNCHRONIZATION",
+						Resource:        doneEvent.Resource,
+					})
+				}
+			}
+		}
+	}
 
-				writeSection := findCriticalSection(
-					writeEvent,
-					function.CriticalSections,
-				)
+	// Mutex acquisitions are mutual-exclusion constraints. Their direction is
+	// schedule-dependent, so the analyzer records the pair without treating it
+	// as a happens-before edge.
+	for firstTraceIndex, firstTrace := range program.ExecutionTraces {
+		for secondTraceIndex := firstTraceIndex + 1; secondTraceIndex < len(program.ExecutionTraces); secondTraceIndex++ {
+			secondTrace := program.ExecutionTraces[secondTraceIndex]
+			if firstTrace.ExecutionID == secondTrace.ExecutionID {
+				continue
+			}
+			for _, first := range firstTrace.Events {
+				firstEvent := eventMap[first.EventID]
+				if !isLockAcquisition(firstEvent.Kind) {
+					continue
+				}
+				for _, second := range secondTrace.Events {
+					secondEvent := eventMap[second.EventID]
+					if firstEvent.Resource != secondEvent.Resource || !isLockAcquisition(secondEvent.Kind) || !lockAcquisitionsConflict(firstEvent.Kind, secondEvent.Kind) {
+						continue
+					}
+					addDependency(Dependency{
+						FromExecutionID: first.ExecutionID,
+						FromContextID:   first.ContextID,
+						FromTraceID:     first.TraceID,
+						FromEventID:     first.EventID,
+						ToExecutionID:   second.ExecutionID,
+						ToContextID:     second.ContextID,
+						ToTraceID:       second.TraceID,
+						ToEventID:       second.EventID,
+						Kind:            "MUTEX_EXCLUSION",
+						Resource:        firstEvent.Resource,
+					})
+				}
+			}
+		}
+	}
 
-				// The read and write must belong to different
-				// critical sections protected by the same lock.
-				if readSection == -1 ||
-					writeSection == -1 ||
-					readSection == writeSection {
+	// Check-then-act sequences are suspicious when the read and later write
+	// are in separate critical sections protected by the same lock.
+	for _, function := range program.Functions {
+		if !buildConcurrentFunctionPairs(program)[function.Name][function.Name] {
+			continue
+		}
+		for _, readEvent := range function.Events {
+			if readEvent.Kind != "READ" || readEvent.Resource == "" || readEvent.ProtectedBy == "" {
+				continue
+			}
+			for _, writeEvent := range function.Events {
+				if !isWriteOperation(writeEvent.Kind) || writeEvent.Resource != readEvent.Resource || writeEvent.ProtectedBy != readEvent.ProtectedBy || writeEvent.Line <= readEvent.Line {
+					continue
+				}
+				readSection := findCriticalSection(readEvent, function.CriticalSections)
+				writeSection := findCriticalSection(writeEvent, function.CriticalSections)
+				if readSection < 0 || writeSection < 0 || readSection == writeSection {
 					continue
 				}
 				for _, readOccurrence := range program.ExecutionEvents {
-					if readOccurrence.Function != function.Name ||
-						readOccurrence.EventID != readEvent.ID {
+					if readOccurrence.EventID != readEvent.ID {
 						continue
 					}
-
 					for _, writeOccurrence := range program.ExecutionEvents {
-						if writeOccurrence.Function != function.Name ||
-							writeOccurrence.EventID != writeEvent.ID {
+						if writeOccurrence.EventID != writeEvent.ID || readOccurrence.ExecutionID == writeOccurrence.ExecutionID {
 							continue
 						}
-
-						// The read and write must belong to different executions.
-						if readOccurrence.ExecutionID == writeOccurrence.ExecutionID {
-							continue
-						}
-
-						dependencies = append(dependencies, Dependency{
+						addDependency(Dependency{
 							FromExecutionID: readOccurrence.ExecutionID,
-							FromEventID:     readEvent.ID,
+							FromContextID:   readOccurrence.ContextID,
+							FromTraceID:     readOccurrence.TraceID,
+							FromEventID:     readOccurrence.EventID,
 							ToExecutionID:   writeOccurrence.ExecutionID,
-							ToEventID:       writeEvent.ID,
+							ToContextID:     writeOccurrence.ContextID,
+							ToTraceID:       writeOccurrence.TraceID,
+							ToEventID:       writeOccurrence.EventID,
 							Kind:            "ATOMICITY_VIOLATION",
 							Resource:        readEvent.Resource,
 						})
 					}
 				}
-				// dependencies = append(dependencies, Dependency{
-				// 	FromEventID: readEvent.ID,
-				// 	ToEventID:   writeEvent.ID,
-				// 	Kind:        "ATOMICITY_VIOLATION",
-				// 	Resource:    readEvent.Resource,
-				// })
 			}
 		}
 	}
-	// Build a lookup for static events.
-	eventMap := make(map[int]Event)
 
+	// A channel pause between updates to two fields of the same object can
+	// expose a partially applied operation, even when the accesses target
+	// different fields and therefore do not form a data race.
 	for _, function := range program.Functions {
-		for _, event := range function.Events {
-			eventMap[event.ID] = event
+		for _, firstWrite := range function.Events {
+			if !isWriteOperation(firstWrite.Kind) || firstWrite.ProtectedBy != "" {
+				continue
+			}
+			firstDot := strings.LastIndex(firstWrite.Resource, ".")
+			if firstDot <= 0 {
+				continue
+			}
+			for _, secondWrite := range function.Events {
+				if !isWriteOperation(secondWrite.Kind) || secondWrite.ProtectedBy != "" || secondWrite.Line <= firstWrite.Line {
+					continue
+				}
+				secondDot := strings.LastIndex(secondWrite.Resource, ".")
+				if secondDot <= 0 || firstWrite.Resource[:firstDot] != secondWrite.Resource[:secondDot] {
+					continue
+				}
+				pausedBetween := false
+				for _, event := range function.Events {
+					if isChannelEvent(event.Kind) && event.Line > firstWrite.Line && event.Line < secondWrite.Line {
+						pausedBetween = true
+						break
+					}
+				}
+				if !pausedBetween {
+					continue
+				}
+				for _, firstOccurrence := range program.ExecutionEvents {
+					if firstOccurrence.EventID != firstWrite.ID {
+						continue
+					}
+					for _, secondOccurrence := range program.ExecutionEvents {
+						if secondOccurrence.EventID != secondWrite.ID || secondOccurrence.TraceID != firstOccurrence.TraceID || secondOccurrence.Order <= firstOccurrence.Order {
+							continue
+						}
+						addDependency(Dependency{
+							FromExecutionID: firstOccurrence.ExecutionID,
+							FromContextID:   firstOccurrence.ContextID,
+							FromTraceID:     firstOccurrence.TraceID,
+							FromEventID:     firstOccurrence.EventID,
+							ToExecutionID:   secondOccurrence.ExecutionID,
+							ToContextID:     secondOccurrence.ContextID,
+							ToTraceID:       secondOccurrence.TraceID,
+							ToEventID:       secondOccurrence.EventID,
+							Kind:            "ATOMICITY_VIOLATION",
+							Resource:        firstWrite.Resource[:firstDot],
+						})
+					}
+				}
+			}
 		}
 	}
 
-	// Identify channel synchronization between different execution instances.
-	for i := 0; i < len(program.ExecutionEvents); i++ {
-		occurrenceA := program.ExecutionEvents[i]
-		eventA := eventMap[occurrenceA.EventID]
-
-		for j := i + 1; j < len(program.ExecutionEvents); j++ {
-			occurrenceB := program.ExecutionEvents[j]
-
-			// Ignore occurrences within the same execution.
-			if occurrenceA.ExecutionID == occurrenceB.ExecutionID {
+	for firstIndex, first := range program.ExecutionEvents {
+		firstEvent := eventMap[first.EventID]
+		for secondIndex := firstIndex + 1; secondIndex < len(program.ExecutionEvents); secondIndex++ {
+			second := program.ExecutionEvents[secondIndex]
+			if first.ExecutionID == second.ExecutionID {
 				continue
 			}
-
-			eventB := eventMap[occurrenceB.EventID]
-
-			if !channelSynchronizes(eventA, eventB) &&
-				!channelSynchronizes(eventB, eventA) {
+			secondEvent := eventMap[second.EventID]
+			if firstEvent.Resource == "" || firstEvent.Resource != secondEvent.Resource ||
+				(firstEvent.ProtectedBy != "" && firstEvent.ProtectedBy == secondEvent.ProtectedBy) ||
+				(!isWriteOperation(firstEvent.Kind) && !isWriteOperation(secondEvent.Kind)) {
 				continue
 			}
-
-			fromExecutionID := occurrenceA.ExecutionID
-			toExecutionID := occurrenceB.ExecutionID
-			fromEventID := eventA.ID
-			toEventID := eventB.ID
-
-			// Send or close happens before the matching receive.
-			if eventB.Kind == "CHANNEL_SEND" ||
-				eventB.Kind == "CHANNEL_CLOSE" {
-				fromExecutionID, toExecutionID =
-					toExecutionID, fromExecutionID
-				fromEventID, toEventID =
-					toEventID, fromEventID
-			}
-
-			dependencies = append(dependencies, Dependency{
-				FromExecutionID: fromExecutionID,
-				FromEventID:     fromEventID,
-				ToExecutionID:   toExecutionID,
-				ToEventID:       toEventID,
-				Kind:            "CHANNEL_SYNCHRONIZATION",
-				Resource:        eventA.Resource,
-			})
-		}
-	}
-
-	// Compare events between potentially concurrent functions.
-	// Compare event occurrences from different execution instances.
-
-	for _, function := range program.Functions {
-		for _, event := range function.Events {
-			eventMap[event.ID] = event
-		}
-	}
-
-	for i := 0; i < len(program.ExecutionEvents); i++ {
-		occurrenceA := program.ExecutionEvents[i]
-		eventA := eventMap[occurrenceA.EventID]
-
-		for j := i + 1; j < len(program.ExecutionEvents); j++ {
-			occurrenceB := program.ExecutionEvents[j]
-
-			// Only compare different execution instances.
-			if occurrenceA.ExecutionID == occurrenceB.ExecutionID {
+			if eventsOrderedBefore(first, second, dependencies) || eventsOrderedBefore(second, first, dependencies) {
 				continue
 			}
-
-			eventB := eventMap[occurrenceB.EventID]
-
-			if eventA.Resource == "" ||
-				eventA.Resource != eventB.Resource {
-				continue
-			}
-
-			// Same mutex protection prevents a data race.
-			if eventA.ProtectedBy != "" &&
-				eventA.ProtectedBy == eventB.ProtectedBy {
-				continue
-			}
-
-			if !isWriteOperation(eventA.Kind) &&
-				!isWriteOperation(eventB.Kind) {
-				continue
-			}
-			// Skip accesses that are already ordered by happens-before.
-			if eventsOrderedBefore(
-				occurrenceA.ExecutionID,
-				eventA.ID,
-				occurrenceB.ExecutionID,
-				eventB.ID,
-				dependencies,
-				program.ExecutionEvents,
-			) || eventsOrderedBefore(
-				occurrenceB.ExecutionID,
-				eventB.ID,
-				occurrenceA.ExecutionID,
-				eventA.ID,
-				dependencies,
-				program.ExecutionEvents,
-			) {
-				continue
-			}
-			dependencies = append(dependencies, Dependency{
-				FromExecutionID: occurrenceA.ExecutionID,
-				FromEventID:     eventA.ID,
-				ToExecutionID:   occurrenceB.ExecutionID,
-				ToEventID:       eventB.ID,
+			addDependency(Dependency{
+				FromExecutionID: first.ExecutionID,
+				FromContextID:   first.ContextID,
+				FromTraceID:     first.TraceID,
+				FromEventID:     first.EventID,
+				ToExecutionID:   second.ExecutionID,
+				ToContextID:     second.ContextID,
+				ToTraceID:       second.TraceID,
+				ToEventID:       second.EventID,
 				Kind:            "SHARED_RESOURCE_CONFLICT",
-				Resource:        eventA.Resource,
+				Resource:        firstEvent.Resource,
 			})
 		}
 	}
 
 	program.Dependencies = dependencies
+}
+
+func isLockAcquisition(kind string) bool {
+	return kind == "MUTEX_Lock" || kind == "RW_MUTEX_Lock" || kind == "RW_MUTEX_RLock"
+}
+
+func lockAcquisitionsConflict(first, second string) bool {
+	return !(first == "RW_MUTEX_RLock" && second == "RW_MUTEX_RLock")
+}
+
+func waitGroupAddPrecedesLaunch(
+	launch GoroutineExecution,
+	waitOccurrence ExecutionEvent,
+	traces []ExecutionTrace,
+	events map[int]Event,
+	resource string,
+) bool {
+	for _, trace := range traces {
+		if trace.ID != waitOccurrence.TraceID {
+			continue
+		}
+		for _, occurrence := range trace.Events {
+			addEvent := events[occurrence.EventID]
+			if occurrence.Function == launch.Caller &&
+				addEvent.Kind == "WAITGROUP_Add" &&
+				addEvent.Resource == resource &&
+				addEvent.SyncDeltaKnown && addEvent.SyncDelta > 0 &&
+				addEvent.pos < token.Pos(launch.CallSite) {
+				return true
+			}
+		}
+	}
+	return false
 }

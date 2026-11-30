@@ -2,6 +2,7 @@ package main
 
 import (
 	"go/ast"
+	"go/constant"
 	"go/token"
 	"go/types"
 	"sort"
@@ -22,6 +23,14 @@ func inspectFunctionBody(body *ast.BlockStmt, visit func(ast.Node) bool) {
 // Identify the if/else branches containing an event.
 func branchPathAt(position token.Pos, body *ast.BlockStmt) map[int]int {
 	path := make(map[int]int)
+	for _, condition := range branchConditionsAt(position, body) {
+		path[condition.id] = condition.choice
+	}
+	return path
+}
+
+func branchConditionsAt(position token.Pos, body *ast.BlockStmt) []branchCondition {
+	var conditions []branchCondition
 
 	inspectFunctionBody(body, func(node ast.Node) bool {
 		stmt, ok := node.(*ast.IfStmt)
@@ -31,17 +40,21 @@ func branchPathAt(position token.Pos, body *ast.BlockStmt) map[int]int {
 
 		if position >= stmt.Body.Pos() &&
 			position <= stmt.Body.End() {
-			path[int(stmt.Pos())] = 0
+			conditions = append(conditions, branchCondition{
+				id: int(stmt.Pos()), condition: stmt.Cond, choice: 0,
+			})
 		} else if stmt.Else != nil &&
 			position >= stmt.Else.Pos() &&
 			position <= stmt.Else.End() {
-			path[int(stmt.Pos())] = 1
+			conditions = append(conditions, branchCondition{
+				id: int(stmt.Pos()), condition: stmt.Cond, choice: 1,
+			})
 		}
 
 		return true
 	})
 
-	return path
+	return conditions
 }
 
 // Get a readable name for a resource expression.
@@ -271,6 +284,10 @@ func extractEventsFromBody(
 			if selector, ok := node.Fun.(*ast.SelectorExpr); ok {
 				if kind := synchronizationMethod(selector, info); kind != "" {
 					eventPos := node.Pos()
+					if kind == "WAITGROUP_Wait" {
+						// Treat Wait as the point at which the barrier returns.
+						eventPos = node.End()
+					}
 
 					// Do not treat the mutex field as ordinary shared data.
 					if field, ok := selector.X.(*ast.SelectorExpr); ok {
@@ -282,6 +299,17 @@ func extractEventsFromBody(
 					}
 
 					addEvent(kind, selector.X, eventPos)
+					if kind == "WAITGROUP_Done" {
+						collected[len(collected)-1].event.SyncDelta = -1
+						collected[len(collected)-1].event.SyncDeltaKnown = true
+					} else if kind == "WAITGROUP_Add" && len(node.Args) == 1 {
+						if value, known := evaluateExpression(node.Args[0], nil); known && value.Kind() == constant.Int {
+							if delta, exact := constant.Int64Val(value); exact {
+								collected[len(collected)-1].event.SyncDelta = int(delta)
+								collected[len(collected)-1].event.SyncDeltaKnown = true
+							}
+						}
+					}
 				}
 			}
 
@@ -381,6 +409,7 @@ func extractEventsFromBody(
 		item.event.ID = startID + i
 		item.event.pos = item.pos
 		item.event.BranchPath = branchPathAt(item.pos, body)
+		item.event.branchConditions = branchConditionsAt(item.pos, body)
 		events = append(events, item.event)
 	}
 

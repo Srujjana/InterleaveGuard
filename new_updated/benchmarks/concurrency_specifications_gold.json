@@ -1,0 +1,96 @@
+{
+  "purpose": "Manual reference contracts for evaluating the concurrency-aware candidate specifications required by Project 4 clearance.",
+  "scoring_rule": "A candidate passes only if it states the core operation result and the listed concurrency invariant or synchronization requirement without asserting unsupported behavior as fact.",
+  "specifications": [
+    {
+      "scenario": "data_race_unsafe",
+      "function": "Counter.Increment",
+      "intended_behavior": "Each call adds exactly one to Counter.Value.",
+      "required_concurrency_points": [
+        "Concurrent calls must not lose increments if thread-safe behavior is required.",
+        "The implementation has no internal synchronization, so concurrent access can race; thread safety is not guaranteed by this function."
+      ]
+    },
+    {
+      "scenario": "data_race_slice_unsafe",
+      "function": "SharedSlice.Append",
+      "intended_behavior": "Each call appends its supplied value once to SharedSlice.Values.",
+      "required_concurrency_points": [
+        "Concurrent calls mutate the slice header and backing storage without synchronization.",
+        "The method does not promise safe concurrent appends."
+      ]
+    },
+    {
+      "scenario": "atomicity_unsafe",
+      "function": "Job.TryClaim",
+      "intended_behavior": "At most one concurrent caller may successfully claim a Job that was previously unclaimed.",
+      "required_concurrency_points": [
+        "The check and setting claimed=true must be one atomic operation with respect to other callers.",
+        "The current gap between the check and claim allows multiple callers to succeed."
+      ]
+    },
+    {
+      "scenario": "atomicity_lost_update_unsafe",
+      "function": "SharedCounter.Increment",
+      "intended_behavior": "Each call increments the counter once and concurrent calls must not overwrite one another's updates.",
+      "required_concurrency_points": [
+        "The read and write must be protected as one read-modify-write operation.",
+        "Separate locks around the read and write permit a lost update."
+      ]
+    },
+    {
+      "scenario": "atomicity_transfer_unsafe",
+      "function": "Transfer",
+      "intended_behavior": "Transfer 10 from Accounts.A to Accounts.B while preserving the total balance.",
+      "required_concurrency_points": [
+        "The debit and credit form one logical atomic operation.",
+        "Observers must not see the state after the debit but before the credit."
+      ]
+    },
+    {
+      "scenario": "deadlock_unsafe",
+      "function": "LockPair.AcquireAB",
+      "intended_behavior": "Acquire the pair of locks without deadlocking when used concurrently with AcquireBA.",
+      "required_concurrency_points": [
+        "The two methods acquire locks in opposite orders, creating a lock-order cycle.",
+        "A consistent global lock order or equivalent coordination is required."
+      ]
+    },
+    {
+      "scenario": "deadlock_channel_unsafe",
+      "function": "WorkerA",
+      "intended_behavior": "Exchange values with WorkerB and allow both workers to complete.",
+      "required_concurrency_points": [
+        "A send must be able to rendezvous with the peer's receive before both workers block on sends.",
+        "The current send-first ordering can create a cyclic wait with WorkerB."
+      ]
+    },
+    {
+      "scenario": "waitgroup_unsafe",
+      "function": "RunWorker",
+      "intended_behavior": "Return only after the worker has completed its update to finished.",
+      "required_concurrency_points": [
+        "The WaitGroup count must be incremented before the worker can finish and before Wait begins.",
+        "Adding to the WaitGroup inside the worker after Wait begins can let RunWorker return too early."
+      ]
+    },
+    {
+      "scenario": "deadlock_rwmutex_unsafe",
+      "function": "UpgradeLock",
+      "intended_behavior": "Perform the protected update without blocking forever while holding a read lock.",
+      "required_concurrency_points": [
+        "An RWMutex read lock must be released before acquiring its write lock.",
+        "The current read-to-write upgrade waits on its own held read lock."
+      ]
+    },
+    {
+      "scenario": "data_race_map_unsafe",
+      "function": "SharedMap.Write",
+      "intended_behavior": "Store the supplied value for the key and support concurrent reads and writes safely if the API is intended for concurrent use.",
+      "required_concurrency_points": [
+        "Concurrent access to the ordinary Go map requires synchronization.",
+        "The method has no internal lock, so concurrent reads or writes can race and writes can trigger a concurrent map access failure."
+      ]
+    }
+  ]
+}

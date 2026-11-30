@@ -11,20 +11,24 @@ import (
 	"os"
 	"path/filepath"
 	"sort"
+	"strings"
 
 	"golang.org/x/tools/go/cfg"
 )
 
 // Represents one concurrency-related operation.
 type Event struct {
-	ID          int         `json:"id"`
-	Function    string      `json:"function"`
-	Kind        string      `json:"kind"`
-	Resource    string      `json:"resource,omitempty"`
-	ProtectedBy string      `json:"protected_by,omitempty"`
-	Line        int         `json:"line"`
-	BranchPath  map[int]int `json:"branch_path,omitempty"`
-	pos         token.Pos
+	ID               int         `json:"id"`
+	Function         string      `json:"function"`
+	Kind             string      `json:"kind"`
+	Resource         string      `json:"resource,omitempty"`
+	SyncDelta        int         `json:"sync_delta,omitempty"`
+	SyncDeltaKnown   bool        `json:"sync_delta_known,omitempty"`
+	ProtectedBy      string      `json:"protected_by,omitempty"`
+	Line             int         `json:"line"`
+	BranchPath       map[int]int `json:"branch_path,omitempty"`
+	branchConditions []branchCondition
+	pos              token.Pos
 }
 
 // Represents a region protected by a synchronization lock.
@@ -41,6 +45,7 @@ type CriticalSection struct {
 // Represents all events found inside a function.
 type FunctionModel struct {
 	Name             string            `json:"name"`
+	Parameters       []string          `json:"parameters,omitempty"`
 	Events           []Event           `json:"events"`
 	CriticalSections []CriticalSection `json:"critical_sections"`
 	CFG              *cfg.CFG          `json:"-"`
@@ -49,8 +54,12 @@ type FunctionModel struct {
 // Represents a dependency between two operations.
 type Dependency struct {
 	FromExecutionID string `json:"from_execution_id,omitempty"`
+	FromContextID   string `json:"from_context_id,omitempty"`
+	FromTraceID     string `json:"from_trace_id,omitempty"`
 	FromEventID     int    `json:"from_event_id"`
 	ToExecutionID   string `json:"to_execution_id,omitempty"`
+	ToContextID     string `json:"to_context_id,omitempty"`
+	ToTraceID       string `json:"to_trace_id,omitempty"`
 	ToEventID       int    `json:"to_event_id"`
 	Kind            string `json:"kind"`
 	Resource        string `json:"resource,omitempty"`
@@ -59,15 +68,23 @@ type Dependency struct {
 // Represents a goroutine launch relationship.
 // Represents a goroutine launch relationship.
 type GoroutineLaunch struct {
-	Caller string `json:"caller"`
-	Target string `json:"target"`
-	InLoop bool   `json:"in_loop"`
+	Caller           string   `json:"caller"`
+	Target           string   `json:"target"`
+	InLoop           bool     `json:"in_loop"`
+	CallSite         int      `json:"call_site"`
+	Arguments        []string `json:"arguments,omitempty"`
+	argumentExprs    []ast.Expr
+	branchConditions []branchCondition
 }
 
 // Represents a direct function-call relationship.
 type CallEdge struct {
-	Caller string `json:"caller"`
-	Callee string `json:"callee"`
+	Caller           string   `json:"caller"`
+	Callee           string   `json:"callee"`
+	CallSite         int      `json:"call_site"`
+	Arguments        []string `json:"arguments,omitempty"`
+	argumentExprs    []ast.Expr
+	branchConditions []branchCondition
 }
 
 type GoroutineExecution struct {
@@ -75,23 +92,41 @@ type GoroutineExecution struct {
 	Kind               string   `json:"kind"`
 	Caller             string   `json:"caller"`
 	Entry              string   `json:"entry"`
+	Arguments          []string `json:"arguments,omitempty"`
+	ContextID          string   `json:"context_id"`
+	CallSite           int      `json:"call_site,omitempty"`
+	argumentExprs      []ast.Expr
 	ReachableFunctions []string `json:"reachable_functions"`
 }
 type ExecutionEvent struct {
-	ExecutionID string `json:"execution_id"`
-	Function    string `json:"function"`
-	EventID     int    `json:"event_id"`
+	ExecutionID string      `json:"execution_id"`
+	ContextID   string      `json:"context_id"`
+	TraceID     string      `json:"trace_id"`
+	Order       int         `json:"order"`
+	Function    string      `json:"function"`
+	EventID     int         `json:"event_id"`
+	BranchPath  map[int]int `json:"branch_path,omitempty"`
+}
+
+type ExecutionTrace struct {
+	ID          string           `json:"id"`
+	ExecutionID string           `json:"execution_id"`
+	Events      []ExecutionEvent `json:"events"`
 }
 
 // Represents the analyzed Go program.
 type ProgramModel struct {
-	File                string               `json:"file"`
-	Functions           []FunctionModel      `json:"functions"`
-	Dependencies        []Dependency         `json:"dependencies"`
-	GoroutineLaunches   []GoroutineLaunch    `json:"goroutine_launches"`
-	CallGraph           []CallEdge           `json:"call_graph"`
-	GoroutineExecutions []GoroutineExecution `json:"goroutine_executions"`
-	ExecutionEvents     []ExecutionEvent     `json:"execution_events"`
+	File                  string               `json:"file"`
+	FunctionNames         []string             `json:"-"`
+	Functions             []FunctionModel      `json:"functions"`
+	Dependencies          []Dependency         `json:"dependencies"`
+	GoroutineLaunches     []GoroutineLaunch    `json:"goroutine_launches"`
+	CallGraph             []CallEdge           `json:"call_graph"`
+	GoroutineExecutions   []GoroutineExecution `json:"goroutine_executions"`
+	ExecutionEvents       []ExecutionEvent     `json:"execution_events"`
+	ExecutionTraces       []ExecutionTrace     `json:"execution_traces,omitempty"`
+	PathAnalysisTruncated bool                 `json:"path_analysis_truncated,omitempty"`
+	Interleavings         InterleavingSummary  `json:"interleavings,omitempty"`
 }
 
 // Extract a readable function name.
@@ -154,6 +189,63 @@ func getGlobalVariables(
 	return globals
 }
 
+// Include local variables captured by goroutine closures, since those values
+// are shared with the goroutine even when they are not package globals.
+func getSharedVariables(file *ast.File, info *types.Info) map[*types.Var]bool {
+	shared := getGlobalVariables(file, info)
+
+	ast.Inspect(file, func(node ast.Node) bool {
+		goStatement, ok := node.(*ast.GoStmt)
+		if !ok {
+			return true
+		}
+		literal, ok := goStatement.Call.Fun.(*ast.FuncLit)
+		if !ok {
+			return true
+		}
+
+		local := make(map[*types.Var]bool)
+		collectDefinitions := func(root ast.Node) {
+			if root == nil {
+				return
+			}
+			ast.Inspect(root, func(child ast.Node) bool {
+				if _, nested := child.(*ast.FuncLit); nested {
+					return false
+				}
+				if identifier, ok := child.(*ast.Ident); ok {
+					if variable, ok := info.Defs[identifier].(*types.Var); ok {
+						local[variable] = true
+					}
+				}
+				return true
+			})
+		}
+		if literal.Type.Params != nil {
+			collectDefinitions(literal.Type.Params)
+		}
+		if literal.Type.Results != nil {
+			collectDefinitions(literal.Type.Results)
+		}
+		collectDefinitions(literal.Body)
+
+		ast.Inspect(literal.Body, func(child ast.Node) bool {
+			if _, nested := child.(*ast.FuncLit); nested {
+				return false
+			}
+			if identifier, ok := child.(*ast.Ident); ok {
+				if variable, ok := info.Uses[identifier].(*types.Var); ok && !local[variable] {
+					shared[variable] = true
+				}
+			}
+			return true
+		})
+		return true
+	})
+
+	return shared
+}
+
 // Returns the package-level variable an identifier refers to, or nil.
 func asGlobal(
 	id *ast.Ident,
@@ -188,7 +280,9 @@ func main() {
 		packages, err := parser.ParseDir(
 			fset,
 			filePath,
-			nil,
+			func(info os.FileInfo) bool {
+				return !strings.HasPrefix(info.Name(), "interleaveguard_generated")
+			},
 			parser.ParseComments,
 		)
 		if err != nil {
@@ -342,11 +436,19 @@ func main() {
 			})
 
 			fmt.Printf("- %s launches %s()\n", fn.Name.Name, target)
+			arguments := make([]string, 0, len(goStmt.Call.Args))
+			for _, argument := range goStmt.Call.Args {
+				arguments = append(arguments, expressionText(fset, argument))
+			}
 
 			goroutineLaunches = append(goroutineLaunches, GoroutineLaunch{
-				Caller: fn.Name.Name,
-				Target: target,
-				InLoop: inLoop,
+				Caller:           fn.Name.Name,
+				Target:           target,
+				InLoop:           inLoop,
+				CallSite:         int(goStmt.Pos()),
+				Arguments:        arguments,
+				argumentExprs:    append([]ast.Expr(nil), goStmt.Call.Args...),
+				branchConditions: branchConditionsAt(goStmt.Pos(), fn.Body),
 			})
 
 			return true
@@ -354,15 +456,20 @@ func main() {
 	}
 
 	// Identify package-level shared variables.
-	globals := getGlobalVariables(file, info)
+	globals := getSharedVariables(file, info)
 
 	// Build the structured program model.
 	program := ProgramModel{
 		File:              filePath,
 		GoroutineLaunches: goroutineLaunches,
 	}
+	for _, declaration := range file.Decls {
+		if function, ok := declaration.(*ast.FuncDecl); ok && function.Body != nil {
+			program.FunctionNames = append(program.FunctionNames, function.Name.Name)
+		}
+	}
 	// Extract direct function-call relationships.
-	program.CallGraph = extractCallGraph(file, info, anonymousGoroutines)
+	program.CallGraph = extractCallGraph(file, info, anonymousGoroutines, fset)
 	program.GoroutineExecutions = buildGoroutineExecutions(&program)
 
 	fmt.Println("\nGoroutine execution instances:")
@@ -411,6 +518,7 @@ func main() {
 
 		functionModel := FunctionModel{
 			Name:             fn.Name.Name,
+			Parameters:       parameterNames(fn.Type.Params),
 			Events:           events,
 			CriticalSections: criticalSections,
 			CFG:              buildControlFlowGraph(fn.Body),
@@ -451,6 +559,7 @@ func main() {
 
 		functionModel := FunctionModel{
 			Name:             name,
+			Parameters:       parameterNames(literal.Type.Params),
 			Events:           events,
 			CriticalSections: criticalSections,
 			CFG:              buildControlFlowGraph(literal.Body),
@@ -464,6 +573,7 @@ func main() {
 	program.ExecutionEvents = buildExecutionEvents(&program)
 	// Analyze dependencies between extracted operations.
 	analyzeDependencies(&program)
+	program.Interleavings = exploreInterleavings(&program, maxInterleavings)
 	// Classify potential data races.
 	fmt.Println("\nPotential data races:")
 
